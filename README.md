@@ -6,4 +6,19 @@ pets, users, staff, services, appointments, adoption applications, and events. U
 pets at different shelters, book appointments for pet care and adoption services, and
 participate in shelter events.
 
-<img width="775" height="744" alt="image" src="https://github.students.cs.ubc.ca/user-attachments/assets/3e62c9da-cf27-4ab2-a2ff-9d514a67ad49" />
+## Milestone Deliverables
+
+- [Milestone 1](./Milestone1.pdf)
+- [Milestone 2](./Milestone2.pdf)
+- [Milestone 3](./Milestone3.pdf)
+
+## Additional Files
+
+- [ER Diagram](./ER%20diagram.drawio.png)
+- [Database Setup Script](./AnimalShelter_setup.sql)
+
+## Tech Stack
+
+- **Frontend:** HTML, CSS, JavaScript
+- **Backend:** Node.js, Express.js
+- **Database:** Oracle
