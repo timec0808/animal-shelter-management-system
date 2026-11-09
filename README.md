@@ -8,14 +8,14 @@ participate in shelter events.
 
 ## Milestone Deliverables
 
-- [Milestone 1](./Milestone1.pdf)
-- [Milestone 2](./Milestone2.pdf)
-- [Milestone 3](./Milestone3.pdf)
+- [Milestone 1](./docs/Milestone1.pdf)
+- [Milestone 2](./docs/Milestone2.pdf)
+- [Milestone 3](./docs/Milestone3.pdf)
 
 ## Additional Files
 
-- [ER Diagram](./ER%20diagram.drawio.png)
-- [Database Setup Script](./AnimalShelter_setup.sql)
+- [ER Diagram](./docs/ER%20diagram.drawio.png)
+- [Database Setup Script](./sql/AnimalShelter_setup.sql)
 
 ## Tech Stack
 
