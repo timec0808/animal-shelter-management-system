@@ -75,7 +75,7 @@ CREATE TABLE OwnedPet
     petId      NUMBER(10) PRIMARY KEY,
     licenseId  VARCHAR2(50) UNIQUE,
     ownerEmail VARCHAR2(255) NOT NULL,
-    FOREIGN KEY (petId) REFERENCES Pet (petId),
+    FOREIGN KEY (petId) REFERENCES Pet (petId) ON DELETE CASCADE,
     FOREIGN KEY (ownerEmail) REFERENCES "User" (email)
 );
 
@@ -164,10 +164,11 @@ CREATE TABLE PetCareAppointment
 (
     appointmentNumber NUMBER(10) PRIMARY KEY,
     petHealthNotes    VARCHAR2(1000),
-    petId             NUMBER(10) NOT NULL,
+    petId             NUMBER(10),
     FOREIGN KEY (appointmentNumber)
         REFERENCES ServiceAppointment (appointmentNumber),
-    FOREIGN KEY (petId) REFERENCES OwnedPet (petId)
+    FOREIGN KEY (petId)
+        REFERENCES OwnedPet (petId) ON DELETE SET NULL
 );
 
 -- 16. Event
@@ -288,6 +289,8 @@ VALUES (9, 'Kiwi', 'Parrot', 'Female', DATE '2021-06-25');
 INSERT INTO Pet (petId, name, species, sex, birthDate)
 VALUES (10, 'Rango', 'Lizard', 'Male', DATE '2020-11-03');
 
+INSERT INTO Pet (petId, name, species, sex, birthDate)
+VALUES (11, 'Tyke', 'Dog', 'Male', DATE '2023-05-12');
 
 -- 5. User
 INSERT INTO "User"
@@ -407,7 +410,7 @@ INSERT INTO OwnedPet (petId, licenseId, ownerEmail)
 VALUES (5, NULL, 'daniel@example.com');
 
 INSERT INTO OwnedPet (petId, licenseId, ownerEmail)
-VALUES (6, NULL, 'alice@example.com');
+VALUES (11, NULL, 'alice@example.com');
 
 -- 9. ShelteredPet
 INSERT INTO ShelteredPet
