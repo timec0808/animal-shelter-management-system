@@ -1,5 +1,11 @@
+const SampleRepository = require('./repositories/SampleRepository');
+const SampleService = require('./services/SampleService');
+const SampleController = require('./controllers/SampleController');
+const createSampleRouter = require('./routers/SampleRouter');
+const { initializeConnectionPool } = require('./utils/oracleDB');
+
 const express = require('express');
-const appController = require('./appController');
+// const appController = require('./appController');
 
 // Load environment variables from .env file
 // Ensure your .env file has the required database credentials.
@@ -20,14 +26,23 @@ app.use(express.json());             // Parse incoming JSON payloads
 //     res.sendFile(__dirname + '/public/DEFAULT_FILE_NAME.html');
 // });
 
+// Dependency Injection
+const repository = new SampleRepository();
+const service = new SampleService(repository);
+const controller = new SampleController(service);
 
 // mount the router
-app.use('/', appController);
-
+// app.use('/', appController);
+app.use('/', createSampleRouter(controller));
 
 // ----------------------------------------------------------
 // Starting the server
-app.listen(PORT, () => {
-    console.log(`Server running at http://localhost:${PORT}/`);
-});
+async function startServer() {
+    await initializeConnectionPool();
+    app.listen(PORT, () => {
+        console.log(`Server running at http://localhost:${PORT}/`);
+    });
+}
+
+startServer();
 
