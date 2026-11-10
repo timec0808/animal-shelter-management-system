@@ -40,8 +40,8 @@ GET /api/users/profile?email={email}&password={password}
 ```json
 {
   "success": true,
-  "message": "Profile retrieved successfully",
-  "content": {
+  "msg": "Profile retrieved successfully",
+  "data": {
     "user": {
       "email": "string",
       "name": "string",
@@ -74,8 +74,8 @@ If the user has no owned pets, return `"pets": []`.
 ```json
 {
   "success": false,
-  "message": "Invalid or missing request parameters",
-  "content": null
+  "msg": "Invalid or missing request parameters",
+  "data": null
 }
 ```
 
@@ -83,8 +83,8 @@ If the user has no owned pets, return `"pets": []`.
 ```json
 {
   "success": false,
-  "message": "Invalid email or password",
-  "content": null
+  "msg": "Invalid email or password",
+  "data": null
 }
 ```
 
@@ -92,8 +92,8 @@ If the user has no owned pets, return `"pets": []`.
 ```json
 {
   "success": false,
-  "message": "Internal server error",
-  "content": null
+  "msg": "Internal server error",
+  "data": null
 }
 ```
 
@@ -147,8 +147,8 @@ Content-Type: application/json
 ```json
 {
   "success": true,
-  "message": "User registered successfully",
-  "content": {
+  "msg": "User registered successfully",
+  "data": {
     "user": {
       "email": "string",
       "name": "string",
@@ -170,8 +170,8 @@ Content-Type: application/json
 ```json
 {
   "success": false,
-  "message": "Invalid or missing request parameters",
-  "content": null
+  "msg": "Invalid or missing request parameters",
+  "data": null
 }
 ```
 
@@ -179,8 +179,8 @@ Content-Type: application/json
 ```json
 {
   "success": false,
-  "message": "Postal code and province do not match",
-  "content": null
+  "msg": "Postal code and province do not match",
+  "data": null
 }
 ```
 
@@ -188,8 +188,8 @@ Content-Type: application/json
 ```json
 {
   "success": false,
-  "message": "Email already registered",
-  "content": null
+  "msg": "Email already registered",
+  "data": null
 }
 ```
 
@@ -197,8 +197,8 @@ Content-Type: application/json
 ```json
 {
   "success": false,
-  "message": "Internal server error",
-  "content": null
+  "msg": "Internal server error",
+  "data": null
 }
 ```
 ---
@@ -258,8 +258,8 @@ Only include fields that need to be updated, except email and password, which ar
 ```json
 {
   "success": true,
-  "message": "Profile updated successfully",
-  "content": {
+  "msg": "Profile updated successfully",
+  "data": {
     "email": "string",
     "name": "string",
     "phone": "string",
@@ -278,8 +278,8 @@ Only include fields that need to be updated, except email and password, which ar
 ```json
 {
   "success": false,
-  "message": "Invalid or missing request parameters",
-  "content": null
+  "msg": "Invalid or missing request parameters",
+  "data": null
 }
 ```
 
@@ -287,8 +287,8 @@ Only include fields that need to be updated, except email and password, which ar
 ```json
 {
   "success": false,
-  "message": "Postal code and province do not match",
-  "content": null
+  "msg": "Postal code and province do not match",
+  "data": null
 }
 ```
 
@@ -296,8 +296,8 @@ Only include fields that need to be updated, except email and password, which ar
 ```json
 {
   "success": false,
-  "message": "Invalid email or password",
-  "content": null
+  "msg": "Invalid email or password",
+  "data": null
 }
 ```
 
@@ -305,8 +305,8 @@ Only include fields that need to be updated, except email and password, which ar
 ```json
 {
   "success": false,
-  "message": "Internal server error",
-  "content": null
+  "msg": "Internal server error",
+  "data": null
 }
 ```
 
@@ -333,8 +333,8 @@ GET /api/users/pets?email={email}&password={password}
 ```json
 {
   "success": true,
-  "message": "Owned pets retrieved successfully",
-  "content": {
+  "msg": "Owned pets retrieved successfully",
+  "data": {
     "pets": [
       {
         "petId": "number",
@@ -357,8 +357,8 @@ If the user has no owned pets, return `"pets": []`.
 ```json
 {
   "success": false,
-  "message": "Invalid or missing request parameters",
-  "content": null
+  "msg": "Invalid or missing request parameters",
+  "data": null
 }
 ```
 
@@ -366,8 +366,8 @@ If the user has no owned pets, return `"pets": []`.
 ```json
 {
   "success": false,
-  "message": "Invalid email or password",
-  "content": null
+  "msg": "Invalid email or password",
+  "data": null
 }
 ```
 
@@ -375,8 +375,8 @@ If the user has no owned pets, return `"pets": []`.
 ```json
 {
   "success": false,
-  "message": "Internal server error",
-  "content": null
+  "msg": "Internal server error",
+  "data": null
 }
 ```
 
@@ -427,8 +427,8 @@ Content-Type: application/json
 ```json
 {
   "success": true,
-  "message": "Owned pet added successfully",
-  "content": {
+  "msg": "Owned pet added successfully",
+  "data": {
     "petId": "number",
     "name": "string | null",
     "species": "string",
@@ -445,8 +445,8 @@ Content-Type: application/json
 ```json
 {
   "success": false,
-  "message": "Invalid or missing request parameters",
-  "content": null
+  "msg": "Invalid or missing request parameters",
+  "data": null
 }
 ```
 
@@ -454,8 +454,8 @@ Content-Type: application/json
 ```json
 {
   "success": false,
-  "message": "Invalid species",
-  "content": null
+  "msg": "Invalid species",
+  "data": null
 }
 ```
 
@@ -463,8 +463,8 @@ Content-Type: application/json
 ```json
 {
   "success": false,
-  "message": "Invalid email or password",
-  "content": null
+  "msg": "Invalid email or password",
+  "data": null
 }
 ```
 
@@ -472,8 +472,8 @@ Content-Type: application/json
 ```json
 {
   "success": false,
-  "message": "License ID already exists",
-  "content": null
+  "msg": "License ID already exists",
+  "data": null
 }
 ```
 
@@ -481,8 +481,8 @@ Content-Type: application/json
 ```json
 {
   "success": false,
-  "message": "Internal server error",
-  "content": null
+  "msg": "Internal server error",
+  "data": null
 }
 ```
 
@@ -533,8 +533,8 @@ Only include fields that need to be updated, except email and password, which ar
 ```json
 {
   "success": true,
-  "message": "Owned pet updated successfully",
-  "content": {
+  "msg": "Owned pet updated successfully",
+  "data": {
     "petId": "number",
     "name": "string | null",
     "species": "string",
@@ -551,8 +551,8 @@ Only include fields that need to be updated, except email and password, which ar
 ```json
 {
   "success": false,
-  "message": "Invalid or missing request parameters",
-  "content": null
+  "msg": "Invalid or missing request parameters",
+  "data": null
 }
 ```
 
@@ -560,8 +560,8 @@ Only include fields that need to be updated, except email and password, which ar
 ```json
 {
   "success": false,
-  "message": "Invalid species",
-  "content": null
+  "msg": "Invalid species",
+  "data": null
 }
 ```
 
@@ -569,8 +569,8 @@ Only include fields that need to be updated, except email and password, which ar
 ```json
 {
   "success": false,
-  "message": "Invalid email or password",
-  "content": null
+  "msg": "Invalid email or password",
+  "data": null
 }
 ```
 
@@ -578,8 +578,8 @@ Only include fields that need to be updated, except email and password, which ar
 ```json
 {
   "success": false,
-  "message": "Owned pet not found",
-  "content": null
+  "msg": "Owned pet not found",
+  "data": null
 }
 ```
 
@@ -587,8 +587,8 @@ Only include fields that need to be updated, except email and password, which ar
 ```json
 {
   "success": false,
-  "message": "License ID already exists",
-  "content": null
+  "msg": "License ID already exists",
+  "data": null
 }
 ```
 
@@ -596,8 +596,8 @@ Only include fields that need to be updated, except email and password, which ar
 ```json
 {
   "success": false,
-  "message": "Internal server error",
-  "content": null
+  "msg": "Internal server error",
+  "data": null
 }
 ```
 
@@ -635,8 +635,8 @@ Content-Type: application/json
 ```json
 {
   "success": true,
-  "message": "Owned pet deleted successfully",
-  "content": null
+  "msg": "Owned pet deleted successfully",
+  "data": null
 }
 ```
 
@@ -646,8 +646,8 @@ Content-Type: application/json
 ```json
 {
   "success": false,
-  "message": "Invalid or missing request parameters",
-  "content": null
+  "msg": "Invalid or missing request parameters",
+  "data": null
 }
 ```
 
@@ -655,8 +655,8 @@ Content-Type: application/json
 ```json
 {
   "success": false,
-  "message": "Invalid email or password",
-  "content": null
+  "msg": "Invalid email or password",
+  "data": null
 }
 ```
 
@@ -664,8 +664,8 @@ Content-Type: application/json
 ```json
 {
   "success": false,
-  "message": "Owned pet not found",
-  "content": null
+  "msg": "Owned pet not found",
+  "data": null
 }
 ```
 
@@ -673,8 +673,8 @@ Content-Type: application/json
 ```json
 {
   "success": false,
-  "message": "Pet cannot be deleted because it is referenced by other records",
-  "content": null
+  "msg": "Pet cannot be deleted because it is referenced by other records",
+  "data": null
 }
 ```
 
@@ -682,8 +682,8 @@ Content-Type: application/json
 ```json
 {
   "success": false,
-  "message": "Internal server error",
-  "content": null
+  "msg": "Internal server error",
+  "data": null
 }
 ```
 
