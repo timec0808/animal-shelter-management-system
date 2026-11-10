@@ -12,10 +12,23 @@ participate in shelter events.
 - [Milestone 2](./docs/Milestone2.pdf)
 - [Milestone 3](./docs/Milestone3.pdf)
 
+## Specifications
+
+- [Pet Browsing](./docs/spec/pet-browsing.md)
+- [User Management](./docs/spec/user-management.md)
+- [Appointment Booking](./docs/spec/appointments.md)
+
+## SQL ScrIpts
+
+- [Database Setup Script](./sql/AnimalShelter_setup.sql)
+- [Drop Tables Script](./sql/drop.sql)
+- [Pet Browsing Script](./sql/pet_browsing.sql)
+- [User Management Script](./sql/user_management.sql)
+- [Appointment Booking Script](./sql/appointments.sql)
+
 ## Additional Files
 
 - [ER Diagram](./docs/ER%20diagram.drawio.png)
-- [Database Setup Script](./sql/AnimalShelter_setup.sql)
 
 ## Tech Stack
 
