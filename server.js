@@ -1,7 +1,17 @@
 const SampleRepository = require('./repositories/SampleRepository');
+const UserRepository = require('./repositories/UserRepository');
+const PostalCodeRepository = require('./repositories/PostalCodeRepository');
+const PetRepository = require('./repositories/PetRepository');
+
 const SampleService = require('./services/SampleService');
+const UserService = require('./services/UserService');
+
 const SampleController = require('./controllers/SampleController');
+const UserController = require('./controllers/UserController');
+
 const createSampleRouter = require('./routers/SampleRouter');
+const createUserRouter = require('./routers/UserRouter');
+
 const { initializeConnectionPool } = require('./utils/oracleDB');
 
 const express = require('express');
@@ -27,13 +37,24 @@ app.use(express.json());             // Parse incoming JSON payloads
 // });
 
 // Dependency Injection
-const repository = new SampleRepository();
-const service = new SampleService(repository);
-const controller = new SampleController(service);
+const sampleRepository = new SampleRepository();
+const sampleService = new SampleService(sampleRepository);
+const sampleController = new SampleController(sampleService);
+
+const userRepository = new UserRepository();
+const postalCodeRepository = new PostalCodeRepository();
+const petRepository = new PetRepository();
+const userService = new UserService(
+    userRepository,
+    postalCodeRepository,
+    petRepository
+);
+const userController = new UserController(userService);
 
 // mount the router
 // app.use('/', appController);
-app.use('/', createSampleRouter(controller));
+app.use('/', createSampleRouter(sampleController));
+app.use('/api/users', createUserRouter(userController));
 
 // ----------------------------------------------------------
 // Starting the server
