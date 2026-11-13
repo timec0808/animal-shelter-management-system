@@ -13,6 +13,23 @@
 - Users must provide their email and password for every subsequent account-related request.
 - The page refreshes after every successful modification to display the latest information.
 
+### Backend Responsibilities
+
+**Controller**
+- Validate request parameters, including required fields, data types, formats, and unsupported fields.
+- Call the corresponding Service methods.
+- Handle exceptions and return standardized HTTP responses.
+
+**Service**
+- Implement business logic and enforce business rules.
+- Handle authentication, authorization, and database transactions.
+- Throw `ServiceError` for business failures.
+
+**Repository**
+- Execute SQL queries and database operations.
+- Return database results to the Service.
+- Contain no business logic or HTTP-related logic.
+
 ---
 
 ## 2. API Specifications
@@ -74,7 +91,7 @@ If the user has no owned pets, return `"pets": []`.
 ```json
 {
   "success": false,
-  "msg": "Invalid or missing request parameters",
+  "msg": "Invalid input format",
   "data": null
 }
 ```
@@ -170,7 +187,7 @@ Content-Type: application/json
 ```json
 {
   "success": false,
-  "msg": "Invalid or missing request parameters",
+  "msg": "Invalid input format",
   "data": null
 }
 ```
@@ -278,7 +295,7 @@ Only include fields that need to be updated, except email and password, which ar
 ```json
 {
   "success": false,
-  "msg": "Invalid or missing request parameters",
+  "msg": "Invalid input format",
   "data": null
 }
 ```
@@ -357,7 +374,7 @@ If the user has no owned pets, return `"pets": []`.
 ```json
 {
   "success": false,
-  "msg": "Invalid or missing request parameters",
+  "msg": "Invalid input format",
   "data": null
 }
 ```
@@ -445,7 +462,7 @@ Content-Type: application/json
 ```json
 {
   "success": false,
-  "msg": "Invalid or missing request parameters",
+  "msg": "Invalid input format",
   "data": null
 }
 ```
@@ -528,6 +545,7 @@ Only include fields that need to be updated, except email and password, which ar
 - `sex`: Optional, one of `Male`, `Female`, `Unknown`.
 - `birthDate`: Optional, valid date in YYYY-MM-DD format or null.
 - `licenseId`: Optional, string or null, max 50 characters; must be unique if not null.
+- At least one update field must be provided.
 
 **Response Format (200 OK):**
 ```json
@@ -551,7 +569,7 @@ Only include fields that need to be updated, except email and password, which ar
 ```json
 {
   "success": false,
-  "msg": "Invalid or missing request parameters",
+  "msg": "Invalid input format",
   "data": null
 }
 ```
@@ -646,7 +664,7 @@ Content-Type: application/json
 ```json
 {
   "success": false,
-  "msg": "Invalid or missing request parameters",
+  "msg": "Invalid input format",
   "data": null
 }
 ```
