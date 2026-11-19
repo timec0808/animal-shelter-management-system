@@ -21,7 +21,6 @@ participate in shelter events.
 ## SQL ScrIpts
 
 - [Database Setup Script](./sql/AnimalShelter_setup.sql)
-- [Drop Tables Script](./sql/drop.sql)
 - [Pet Browsing Script](./sql/pet_browsing.sql)
 - [User Management Script](./sql/user_management.sql)
 - [Appointment Booking Script](./sql/appointments.sql)
