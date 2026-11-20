@@ -312,6 +312,99 @@ VALUES (10, 'Rango', 'Lizard', 'Male', DATE '2020-11-03');
 INSERT INTO Pet (petId, name, species, sex, birthDate)
 VALUES (11, 'Tyke', 'Dog', 'Male', DATE '2023-05-12');
 
+-- Additional Pets
+INSERT INTO Pet (petId, name, species, sex, birthDate)
+VALUES (12, 'Buddy', 'Dog', 'Male', DATE '2023-04-12');
+
+INSERT INTO Pet (petId, name, species, sex, birthDate)
+VALUES (13, 'Bella', 'Dog', 'Female', DATE '2022-06-18');
+
+INSERT INTO Pet (petId, name, species, sex, birthDate)
+VALUES (14, 'Max', 'Dog', 'Male', DATE '2021-09-03');
+
+INSERT INTO Pet (petId, name, species, sex, birthDate)
+VALUES (15, 'Daisy', 'Dog', 'Female', DATE '2024-01-22');
+
+INSERT INTO Pet (petId, name, species, sex, birthDate)
+VALUES (16, 'Rocky', 'Dog', 'Male', DATE '2020-11-14');
+
+INSERT INTO Pet (petId, name, species, sex, birthDate)
+VALUES (17, 'Charlie', 'Dog', 'Male', DATE '2023-07-08');
+
+INSERT INTO Pet (petId, name, species, sex, birthDate)
+VALUES (18, 'Milo', 'Dog', 'Male', DATE '2022-02-25');
+
+INSERT INTO Pet (petId, name, species, sex, birthDate)
+VALUES (19, 'Ruby', 'Dog', 'Female', DATE '2024-05-10');
+
+INSERT INTO Pet (petId, name, species, sex, birthDate)
+VALUES (20, 'Oliver', 'Cat', 'Male', DATE '2022-08-16');
+
+INSERT INTO Pet (petId, name, species, sex, birthDate)
+VALUES (21, 'Nala', 'Cat', 'Female', DATE '2023-03-21');
+
+INSERT INTO Pet (petId, name, species, sex, birthDate)
+VALUES (22, 'Simba', 'Cat', 'Male', DATE '2021-12-05');
+
+INSERT INTO Pet (petId, name, species, sex, birthDate)
+VALUES (23, 'Mochi', 'Cat', 'Female', DATE '2024-04-14');
+
+INSERT INTO Pet (petId, name, species, sex, birthDate)
+VALUES (24, 'Leo', 'Cat', 'Male', DATE '2020-10-09');
+
+INSERT INTO Pet (petId, name, species, sex, birthDate)
+VALUES (25, 'Lily', 'Cat', 'Female', DATE '2023-09-17');
+
+INSERT INTO Pet (petId, name, species, sex, birthDate)
+VALUES (26, 'Oscar', 'Cat', 'Male', DATE '2022-11-30');
+
+INSERT INTO Pet (petId, name, species, sex, birthDate)
+VALUES (27, 'Snowball', 'Rabbit', 'Female', DATE '2024-02-11');
+
+INSERT INTO Pet (petId, name, species, sex, birthDate)
+VALUES (28, 'Thumper', 'Rabbit', 'Male', DATE '2023-06-07');
+
+INSERT INTO Pet (petId, name, species, sex, birthDate)
+VALUES (29, 'Peanut', 'Rabbit', 'Male', DATE '2025-01-19');
+
+INSERT INTO Pet (petId, name, species, sex, birthDate)
+VALUES (30, 'Sunny', 'Parrot', 'Female', DATE '2021-05-28');
+
+INSERT INTO Pet (petId, name, species, sex, birthDate)
+VALUES (31, 'Rio', 'Parrot', 'Male', DATE '2022-07-13');
+
+INSERT INTO Pet (petId, name, species, sex, birthDate)
+VALUES (32, 'Echo', 'Parrot', 'Unknown', NULL);
+
+INSERT INTO Pet (petId, name, species, sex, birthDate)
+VALUES (33, 'Gecko', 'Lizard', 'Male', DATE '2023-08-04');
+
+INSERT INTO Pet (petId, name, species, sex, birthDate)
+VALUES (34, 'Spike Jr', 'Lizard', 'Female', DATE '2022-03-09');
+
+INSERT INTO Pet (petId, name, species, sex, birthDate)
+VALUES (35, NULL, 'Mouse', 'Unknown', NULL);
+
+INSERT INTO Pet (petId, name, species, sex, birthDate)
+VALUES (36, 'Pip', 'Mouse', 'Female', DATE '2025-03-15');
+
+-- Additional Owned Pets
+INSERT INTO Pet (petId, name, species, sex, birthDate)
+VALUES (37, 'Cookie', 'Dog', 'Female', DATE '2023-12-10');
+
+INSERT INTO Pet (petId, name, species, sex, birthDate)
+VALUES (38, 'Mimi', 'Cat', 'Female', DATE '2024-06-05');
+
+INSERT INTO Pet (petId, name, species, sex, birthDate)
+VALUES (39, 'Biscuit', 'Rabbit', 'Male', DATE '2022-04-20');
+
+INSERT INTO Pet (petId, name, species, sex, birthDate)
+VALUES (40, 'Lucky', 'Dog', 'Male', DATE '2021-01-17');
+
+INSERT INTO Pet (petId, name, species, sex, birthDate)
+VALUES (41, 'Chirpy', 'Parrot', 'Unknown', NULL);
+
+
 -- 5. User
 INSERT INTO "User"
 (email, passwordHash, name, phone, houseNumber, street, city, postalCode)
@@ -432,6 +525,22 @@ VALUES (5, NULL, 'daniel@example.com');
 INSERT INTO OwnedPet (petId, licenseId, ownerEmail)
 VALUES (11, NULL, 'alice@example.com');
 
+-- Additional Owned Pets
+INSERT INTO OwnedPet (petId, licenseId, ownerEmail)
+VALUES (37, 'LIC-037', 'alice@example.com');
+
+INSERT INTO OwnedPet (petId, licenseId, ownerEmail)
+VALUES (38, NULL, 'bob@example.com');
+
+INSERT INTO OwnedPet (petId, licenseId, ownerEmail)
+VALUES (39, NULL, 'carol@example.com');
+
+INSERT INTO OwnedPet (petId, licenseId, ownerEmail)
+VALUES (40, 'LIC-040', 'emma@example.com');
+
+INSERT INTO OwnedPet (petId, licenseId, ownerEmail)
+VALUES (41, NULL, 'daniel@example.com');
+
 -- 9. ShelteredPet
 INSERT INTO ShelteredPet
 (petId, intakeDate, intakeType, adoptionStatus, shelterName)
@@ -458,6 +567,106 @@ INSERT INTO ShelteredPet
 VALUES (10, DATE '2026-10-01', 'Rescue', 'Unavailable',
         'Toronto Animal Care');
 
+-- Additional Sheltered Pets
+INSERT INTO ShelteredPet
+(petId, intakeDate, intakeType, adoptionStatus, shelterName)
+VALUES (12, DATE '2026-07-10', 'Stray', 'Available', 'Vancouver Animal Shelter');
+
+INSERT INTO ShelteredPet
+(petId, intakeDate, intakeType, adoptionStatus, shelterName)
+VALUES (13, DATE '2026-07-15', 'Rescue', 'Available', 'Vancouver Animal Shelter');
+
+INSERT INTO ShelteredPet
+(petId, intakeDate, intakeType, adoptionStatus, shelterName)
+VALUES (14, DATE '2026-08-02', 'Surrender', 'Pending', 'Vancouver Animal Shelter');
+
+INSERT INTO ShelteredPet
+(petId, intakeDate, intakeType, adoptionStatus, shelterName)
+VALUES (20, DATE '2026-08-18', 'Stray', 'Available', 'Vancouver Animal Shelter');
+
+INSERT INTO ShelteredPet
+(petId, intakeDate, intakeType, adoptionStatus, shelterName)
+VALUES (21, DATE '2026-09-05', 'Rescue', 'Available', 'Vancouver Animal Shelter');
+
+INSERT INTO ShelteredPet
+(petId, intakeDate, intakeType, adoptionStatus, shelterName)
+VALUES (27, DATE '2026-09-20', 'Surrender', 'Pending', 'Vancouver Animal Shelter');
+
+INSERT INTO ShelteredPet
+(petId, intakeDate, intakeType, adoptionStatus, shelterName)
+VALUES (30, DATE '2026-10-03', 'Rescue', 'Available', 'Vancouver Animal Shelter');
+
+INSERT INTO ShelteredPet
+(petId, intakeDate, intakeType, adoptionStatus, shelterName)
+VALUES (35, DATE '2026-10-12', 'Stray', 'Unavailable', 'Vancouver Animal Shelter');
+
+INSERT INTO ShelteredPet
+(petId, intakeDate, intakeType, adoptionStatus, shelterName)
+VALUES (15, DATE '2026-07-22', 'Rescue', 'Available', 'UBC Pet Rescue');
+
+INSERT INTO ShelteredPet
+(petId, intakeDate, intakeType, adoptionStatus, shelterName)
+VALUES (16, DATE '2026-08-11', 'Surrender', 'Available', 'UBC Pet Rescue');
+
+INSERT INTO ShelteredPet
+(petId, intakeDate, intakeType, adoptionStatus, shelterName)
+VALUES (22, DATE '2026-08-27', 'Stray', 'Pending', 'UBC Pet Rescue');
+
+INSERT INTO ShelteredPet
+(petId, intakeDate, intakeType, adoptionStatus, shelterName)
+VALUES (23, DATE '2026-09-14', 'Rescue', 'Available', 'UBC Pet Rescue');
+
+INSERT INTO ShelteredPet
+(petId, intakeDate, intakeType, adoptionStatus, shelterName)
+VALUES (28, DATE '2026-10-01', 'Surrender', 'Available', 'UBC Pet Rescue');
+
+INSERT INTO ShelteredPet
+(petId, intakeDate, intakeType, adoptionStatus, shelterName)
+VALUES (31, DATE '2026-10-19', 'Rescue', 'Unavailable', 'UBC Pet Rescue');
+
+INSERT INTO ShelteredPet
+(petId, intakeDate, intakeType, adoptionStatus, shelterName)
+VALUES (17, DATE '2026-07-30', 'Stray', 'Available', 'Surrey Animal Rescue');
+
+INSERT INTO ShelteredPet
+(petId, intakeDate, intakeType, adoptionStatus, shelterName)
+VALUES (18, DATE '2026-08-21', 'Rescue', 'Pending', 'Surrey Animal Rescue');
+
+INSERT INTO ShelteredPet
+(petId, intakeDate, intakeType, adoptionStatus, shelterName)
+VALUES (24, DATE '2026-09-09', 'Surrender', 'Available', 'Surrey Animal Rescue');
+
+INSERT INTO ShelteredPet
+(petId, intakeDate, intakeType, adoptionStatus, shelterName)
+VALUES (29, DATE '2026-09-26', 'Rescue', 'Available', 'Surrey Animal Rescue');
+
+INSERT INTO ShelteredPet
+(petId, intakeDate, intakeType, adoptionStatus, shelterName)
+VALUES (33, DATE '2026-10-15', 'Stray', 'Unavailable', 'Surrey Animal Rescue');
+
+INSERT INTO ShelteredPet
+(petId, intakeDate, intakeType, adoptionStatus, shelterName)
+VALUES (19, DATE '2026-08-06', 'Surrender', 'Available', 'Calgary Pet Haven');
+
+INSERT INTO ShelteredPet
+(petId, intakeDate, intakeType, adoptionStatus, shelterName)
+VALUES (25, DATE '2026-08-29', 'Stray', 'Available', 'Calgary Pet Haven');
+
+INSERT INTO ShelteredPet
+(petId, intakeDate, intakeType, adoptionStatus, shelterName)
+VALUES (32, DATE '2026-09-17', 'Rescue', 'Pending', 'Calgary Pet Haven');
+
+INSERT INTO ShelteredPet
+(petId, intakeDate, intakeType, adoptionStatus, shelterName)
+VALUES (34, DATE '2026-10-08', 'Surrender', 'Available', 'Calgary Pet Haven');
+
+INSERT INTO ShelteredPet
+(petId, intakeDate, intakeType, adoptionStatus, shelterName)
+VALUES (26, DATE '2026-09-11', 'Stray', 'Available', 'Toronto Animal Care');
+
+INSERT INTO ShelteredPet
+(petId, intakeDate, intakeType, adoptionStatus, shelterName)
+VALUES (36, DATE '2026-10-20', 'Rescue', 'Available', 'Toronto Animal Care');
 
 -- 10. Staff
 INSERT INTO Staff (email, position, hireDate, shelterName)

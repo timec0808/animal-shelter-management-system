@@ -44,7 +44,7 @@ FROM ShelteredPet SP
 JOIN Pet P ON SP.petId = P.petId
 WHERE P.species = 'Cat'
 GROUP BY SP.shelterName
-HAVING COUNT(SP.petId) >= 1;
+HAVING COUNT(SP.petId) >= 2;
 
 -- Query 10: Find shelters that offer every service in the selected set using division
 SELECT S.name
