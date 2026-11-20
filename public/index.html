@@ -46,7 +46,74 @@
             <p class="page-subtitle">Explore shelters and sheltered animals.</p>
         </section>
 
-        
+        <div class="sub-tabs">
+            <button type="button" class="sub-tab active" data-subview="shelters-subview">Shelters</button>
+            <button type="button" class="sub-tab" data-subview="sheltered-pets-subview">Sheltered Pets</button>
+            <button type="button" class="sub-tab" data-subviw="species-subview">Species</button>
+        </div>
+
+        <!-- View 1 Shelters-->
+        <div id="shelters-subview" class="sub-view active">
+            <div class="filter-card">
+                <div class="filter-header">
+                    <h3>Search &amp; Filters</h3>
+                    <div class="filter-header-actions">
+                        <button type="button" id="resetShelterFilters" class="btn-secondary">Reset Filters</button>
+                        <button type="button" id="applyShelterFilters" class="btn-primary">Search</button>
+                    </div>
+                </div>
+            
+                <div class="filter-grid">
+                    <div class="filter-field">
+                        <label for="shelterSpeciesFilter">Filter by Species (Having)</label>
+                        <select id="shelterSpeciesFilter" class="filter-input">
+                            <option value="">Any species</option>
+                            <!-- Populate dynamically with GET APIs-->
+                        </select>
+                    </div>
+            
+                    <div class="filter-field">
+                        <label for="shelterMinCountInput">Min Pets of Species</label>
+                        <input type="number" id="shelterMinCountInput" class="filter-input" min="1" placeholder="eg., 1" disabled>
+                    </div>
+                </div>
+
+                <!-- Services Checkboxes-->
+                 <div class="services-filter-group">
+                    <label class="group-label">Required Services (Offers ALL selected)</label>
+                    <div class="checkbox-pill-group" id="shelterServicesGroup">
+                        <label class="checkbox-pill"><input type="checkbox" value="Pet Adoption"> Pet Adoption</label>
+                        <label class="checkbox-pill"><input type="checkbox" value="Shelter Visit"> Shelter Visit</label>
+                        <label class="checkbox-pill"><input type="checkbox" value="Pet Care Service"> Pet Care Service</label>
+                        <label class="checkbox-pill"><input type="checkbox" value="Lost Pet Reclaim"> Lost Pet Reclaim</label>
+                        <label class="checkbox-pill"><input type="checkbox" value="Pet Surrender/Rehoming"> Pet Surrender/Rehoming</label>
+                    </div>
+                 </div>
+            </div>
+
+            <div class="table-toolbar">
+                <div class="table-title-group">
+                    <h3>Shelter</h3>
+                    <span id="shelterCountBadge" class="count-badge">0 records</span>
+                </div>
+            </div>
+
+            <div class="table-container">
+                <table id="sheltersTable" class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Shelter Name</th>
+                            <th>Address</th>
+                            <th>City</th>
+                            <th>Province</th>
+                            <th>Postal Code</th>
+                            <th>Phone</th>
+                            <th>Total Pets</th>
+                        </tr>
+                    </thead>
+                </table>
+            </div>
+        </div>
             <h2>Show Team36 Demotable</h2>
         <table id="demotable" border="1">
             <thead>
@@ -100,7 +167,6 @@
         <div id="countResultMsg"></div> <br>
     
         <!-- ===================================================================================== -->
-        </div>
 
         <div id="sheltered-pets-subview" class="sub-view">
             <div class="filter-card">
@@ -151,7 +217,7 @@
     <main id="user-profile-view" class="tab-view">
         <section class="page-header">
             <h2>User Profile</h2>
-            <p class="page">Mange your personal information, owned pets, and appointments</p>
+            <p class="page-subtitle">Manage your personal information, owned pets, and appointments</p>
         </section>
     </main>
 
@@ -161,6 +227,7 @@
     
     
     <!-- External JavaScript file that contains the functionality/logic for the operations above. -->
+    <script src="scripts.js"></script>
     <script>
         // Top-level tabs
         const navTabs = document.querySelectorAll('.nav-tab');
