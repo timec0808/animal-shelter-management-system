@@ -33,4 +33,4 @@ participate in shelter events.
 
 - **Frontend:** HTML, CSS, JavaScript
 - **Backend:** Node.js, Express.js
-- **Database:** Oracle
+- **Database:** Oracle 

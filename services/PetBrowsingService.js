@@ -29,7 +29,13 @@ class PetBrowsingService {
      *  Query 5: Projection
      */
     async getShelteredPets(filters, columns) {
-        // TODO
+        return await withOracleDB(async (connection) => {
+            return await this.petRepository.findShelteredPets(
+                connection,
+                filters,
+                columns
+            );
+        });
     }
 
     /**
@@ -42,7 +48,39 @@ class PetBrowsingService {
      *  Query 6: Join
      */
     async getShelteredPetDetails(petId) {
-        // TODO
+        return await withOracleDB(async (connection) => {
+            const result = await this.petRepository.findShelteredPetById(
+                connection,
+                petId
+            );
+
+            if (!result) {
+                throw new ServiceError(404, 'Sheltered pet not found');
+            }
+
+            return {
+                pet: {
+                    petId: result.petId,
+                    name: result.name,
+                    species: result.species,
+                    sex: result.sex,
+                    birthDate: result.birthDate,
+                    intakeDate: result.intakeDate,
+                    intakeType: result.intakeType,
+                    adoptionStatus: result.adoptionStatus,
+                    shelterName: result.shelterName
+                },
+                shelter: {
+                    name: result.shelterName,
+                    houseNumber: result.houseNumber,
+                    street: result.street,
+                    city: result.city,
+                    postalCode: result.postalCode,
+                    phone: result.phone,
+                    province: result.province
+                }
+            };
+        });
     }
 
     /**
@@ -59,7 +97,36 @@ class PetBrowsingService {
      *  Query 10: Division (if services provided)
      */
     async getAllShelters(species, minCount, services) {
-        // TODO
+        return await withOracleDB(async (connection) => {
+            let matchingNames = null;
+
+            if (species !== null) {
+                matchingNames = await this.shelterRepository.findNamesBySpecies(
+                    connection,
+                    species,
+                    minCount
+                );
+            }
+
+            if (services !== null) {
+                const serviceMatches =
+                    await this.shelterRepository.findNamesOfferingServices(
+                        connection,
+                        services
+                    );
+
+                matchingNames = matchingNames === null
+                    ? serviceMatches
+                    : matchingNames.filter(name => serviceMatches.includes(name));
+            }
+
+            const shelters = await this.shelterRepository.findAll(
+                connection,
+                matchingNames
+            );
+
+            return { shelters };
+        });
     }
 
     /**
@@ -72,7 +139,14 @@ class PetBrowsingService {
      *  Query 9: Nested Aggregation with GROUP BY
      */
     async getAllSpecies() {
-        // TODO
+        return await withOracleDB(async (connection) => {
+            const species =
+                await this.speciesRepository.findAllWithShelterAverage(
+                    connection
+                );
+
+            return { species };
+        });
     }
 }
 
