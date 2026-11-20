@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <!-- Link to the external CSS stylesheet. Uncomment if you wish to customize or add styling. -->
-    <!-- <link rel="stylesheet" href="styles.css">   -->
+    <link rel="stylesheet" href="styles.css"> 
 
     <title>Database Application</title>
 </head>
@@ -15,71 +15,180 @@
     <!-- Display the current status of the database connection. 
          !!HERE TO HELP U DEBUGGING, NOT REQUIRED IN YOUR OWN PROJECT!!
          -->
-    <h1>Database Connection Status: 
+    <!-- <h1>Database Connection Status:  -->
         <!-- An in-line placeholder to display connection status. -->
-        <span id="dbStatus"> </span>
+        <!-- <span id="dbStatus"> </span> -->
         <!-- A loading GIF, will be hided once get the status. -->
-        <img id="loadingGif" class="loading-gif" src="loading_100px.gif" alt="Loading...">
-    </h1>
+        <!-- <img id="loadingGif" class="loading-gif" src="loading_100px.gif" alt="Loading..."> -->
+    <!-- </h1> -->
 
-    <br><hr><br> <!-- ========================================================================= -->
+    <!-- <br><hr><br> ========================================================================= -->
 
     <!-- Show 'Demotable'. 
         Data will be fetched and inserted here dynamically using JavaScript. -->
-    <h2>Show Team36 Demotable</h2>
-    <table id="demotable" border="1">
-        <thead>
-            <tr>
-                <!--Table head, need to be adjusted accordingly to align with your own.-->
-                <th>ID</th>
-                <th>Name</th>
-            </tr>
-        </thead>
-        <tbody>
-        </tbody>
-    </table>
+    <header class="top-navbar">
+        <div class="brand-group">
+            <div class="brand-icon"></div>
+            <div> 
+                <h1 class="brand-title">ShelterHub</h1>
+                <p class="brand-subtitle">Animal Shelter Management</p>
+            </div>    
+        </div>
+        
+        <nav class="nav-tabs">
+            <button type="button" class="nav-tab active" data-view="pet-browsing-view">Pet Browsing</button>
+            <button type="button" class="nav-tab" data-view="user-profile-view">User Profile</button>
+        </nav>
+    </header>
+    <main id="pet-browsing-view" class="tab-view active">
+        <section class="page-header">
+            <h2>Pet Browsing</h2>
+            <p class="page-subtitle">Explore shelters and sheltered animals.</p>
+        </section>
 
-    <br><hr><br> <!-- ========================================================================= -->
+        
+            <h2>Show Team36 Demotable</h2>
+        <table id="demotable" border="1">
+            <thead>
+                <tr>
+                    <!--Table head, need to be adjusted accordingly to align with your own.-->
+                    <th>ID</th>
+                    <th>Name</th>
+                </tr>
+            </thead>
+            <tbody>
+            </tbody>
+        </table>
+    
+        <br><hr><br> <!-- ========================================================================= -->
+    
+        <h2>Reset Demotable</h2>
+        <p>If you wish to reset the table press on the reset button. If this is the first time you're running this page, you MUST use reset</p>
+        <button id="resetDemotable"> reset </button> <br>
+        <!-- A placeholder to display messages related to the reset operation. -->
+        <div id="resetResultMsg"></div>
+    
+        <br><hr><br> <!-- ========================================================================= -->
+    
+        <h2> Insert Values into DemoTable </h2>
+        <form id="insertDemotable">
+            ID: <input type="number" id="insertId" placeholder="Enter ID" required> <br><br>
+            Name: <input type="text" id="insertName" placeholder="Enter Name" maxlength="20"> <br><br>
+    
+            <button type="submit"> insert </button> <br>
+        </form>
+        <div id="insertResultMsg"></div>
+    
+        <br><hr><br> <!-- ========================================================================= -->
+    
+        <h2>Update Name in DemoTable</h2>
+        <p>The values are case sensitive and if you enter in the wrong case, the update statement will not do anything.</p>
+        <form id="updataNameDemotable">
+            Old Name: <input type="text" id="updateOldName" placeholder="Enter Old Name" required> <br><br>
+            New Name: <input type="text" id="updateNewName" placeholder="Enter New Name" maxlength="20"> <br><br>
+    
+            <button type="submit"> update </button> <br>
+        </form>
+        <!-- A placeholder to display messages related to the update operation. -->
+        <div id="updateNameResultMsg"></div>
+    
+        <br><hr><br> <!-- ========================================================================= -->
+    
+        <h2>Count the Tuples in DemoTable</h2>
+        <button id="countDemotable"> count </button> <br><br>
+        <!-- A placeholder to display the count result. -->
+        <div id="countResultMsg"></div> <br>
+    
+        <!-- ===================================================================================== -->
+        </div>
 
-    <h2>Reset Demotable</h2>
-    <p>If you wish to reset the table press on the reset button. If this is the first time you're running this page, you MUST use reset</p>
-    <button id="resetDemotable"> reset </button> <br>
-    <!-- A placeholder to display messages related to the reset operation. -->
-    <div id="resetResultMsg"></div>
+        <div id="sheltered-pets-subview" class="sub-view">
+            <div class="filter-card">
+                <div class="filter-header">
+                    <h3>Search &amp; Filters</h3>
+                    <button type="button" id="resetPetFilters" class="btn-secondary">Reset Filters</button>
+                </div>
+            
+                <div class="filter-grid">
+                    <div class="filter-field">
+                        <label for="petSearchInput">Search</label>
+                        <input type="text" id="petSearchInput" class="filter-input" placeholder="Search records...">
+                    </div>
+            
+                    <div class="filter-field">
+                        <label for="petSpeciesFilter">Species</label>
+                        <select id="petSpeciesFilter" class="filter-input">
+                            <option value="all">All species</option>
+                            <option value="Dog">Dog</option>
+                            <option value="Cat">Cat</option>
+                            <option value="Rabbit">Rabbit</option>
+                        </select>
+                    </div>
+            
+                    <div class="filter-field">
+                        <label for="petShelterFilter">Shelter</label>
+                        <select id="petShelterFilter" class="filter-input">
+                            <option value="all">All shelters</option>
+                        </select>
+                    </div>
+            
+                    <div class="filter-field">
+                        <label for="petStatusFilter">Adoption Status</label>
+                        <select id="petStatusFilter" class="filter-input">
+                            <option value="all">All statuses</option>
+                            <option value="Available">Available</option>
+                            <option value="Pending">Pending</option>
+                            <option value="Adopted">Adopted</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Shelters tables and sheltered pets filters here-->
+        
+    </main>
+    
+    <main id="user-profile-view" class="tab-view">
+        <section class="page-header">
+            <h2>User Profile</h2>
+            <p class="page">Mange your personal information, owned pets, and appointments</p>
+        </section>
+    </main>
 
-    <br><hr><br> <!-- ========================================================================= -->
-
-    <h2> Insert Values into DemoTable </h2>
-    <form id="insertDemotable">
-        ID: <input type="number" id="insertId" placeholder="Enter ID" required> <br><br>
-        Name: <input type="text" id="insertName" placeholder="Enter Name" maxlength="20"> <br><br>
-
-        <button type="submit"> insert </button> <br>
-    </form>
-    <div id="insertResultMsg"></div>
-
-    <br><hr><br> <!-- ========================================================================= -->
-
-    <h2>Update Name in DemoTable</h2>
-    <p>The values are case sensitive and if you enter in the wrong case, the update statement will not do anything.</p>
-    <form id="updataNameDemotable">
-        Old Name: <input type="text" id="updateOldName" placeholder="Enter Old Name" required> <br><br>
-        New Name: <input type="text" id="updateNewName" placeholder="Enter New Name" maxlength="20"> <br><br>
-
-        <button type="submit"> update </button> <br>
-    </form>
-    <!-- A placeholder to display messages related to the update operation. -->
-    <div id="updateNameResultMsg"></div>
-
-    <br><hr><br> <!-- ========================================================================= -->
-
-    <h2>Count the Tuples in DemoTable</h2>
-    <button id="countDemotable"> count </button> <br><br>
-    <!-- A placeholder to display the count result. -->
-    <div id="countResultMsg"></div> <br>
-
-    <!-- ===================================================================================== -->
+    <div class="sub-tabs">
+        
+    </div>
+    
+    
     <!-- External JavaScript file that contains the functionality/logic for the operations above. -->
-    <script src="scripts.js"></script>
+    <script>
+        // Top-level tabs
+        const navTabs = document.querySelectorAll('.nav-tab');
+        const tabViews = document.querySelectorAll('.tab-view');
+
+        navTabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                navTabs.forEach(t => t.classList.remove('active'));
+                tabViews.forEach(v => v.classList.remove('active'));
+
+                tab.classList.add('active');
+                document.getElementById(tab.getAttribute('data-view')).classList.add('active');
+            });
+        });
+
+        // Sub-tabs (Option B)
+        const subTabs = document.querySelectorAll('.sub-tab');
+        const subViews = document.querySelectorAll('.sub-view');
+
+        subTabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                subTabs.forEach(t => t.classList.remove('active'));
+                subViews.forEach(v => v.classList.remove('active'));
+
+                tab.classList.add('active');
+                document.getElementById(tab.getAttribute('data-subview')).classList.add('active');
+            });
+        });
+    </script>
 </body>
 </html>
