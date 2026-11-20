@@ -139,7 +139,7 @@ class PetBrowsingController {
             const serviceList = services === undefined ? null :
                 services.split(',').map(value => value.trim());
             if (serviceList !== null) {
-                const validServices = serviceList.every(validString);
+                const validServices = serviceList.every(value => validString(value));
                 const uniqueServices = new Set(serviceList).size === serviceList.length;
 
                 if (!validServices || !uniqueServices) {

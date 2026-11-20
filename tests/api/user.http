@@ -2,12 +2,8 @@
 ### Get User Profile - Success
 GET http://localhost:49188/api/users/profile?email=carol@example.com&password=1234
 
-###
-
 ### Get User Profile - Missing Parameters (400)
 GET http://localhost:49188/api/users/profile
-
-###
 
 ### Get User Profile - Invalid Email (400)
 GET http://localhost:49188/api/users/profile?email=invalid&password=1234

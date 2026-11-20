@@ -1,0 +1,316 @@
+### API 1: POST /api/shelter-pets
+
+### Test1: No filters, return all sheltered pets with all columns (200)
+POST http://localhost:49188/api/shelter-pets
+Content-Type: application/json
+
+{
+  "filters": [],
+  "columns": ["petId", "name", "species", "sex", "birthDate", "intakeDate", "intakeType", "adoptionStatus", "shelterName"]
+}
+
+> {% client.test("Test1", () => client.assert(response.status === 200)); %}
+
+
+### Test2: Empty projection, return only petId (200)
+POST http://localhost:49188/api/shelter-pets
+Content-Type: application/json
+
+{
+  "filters": [],
+  "columns": []
+}
+
+> {% client.test("Test2", () => client.assert(response.status === 200)); %}
+
+
+### Test3: Projection without petId, petId must still be returned (200)
+POST http://localhost:49188/api/shelter-pets
+Content-Type: application/json
+
+{
+  "filters": [],
+  "columns": ["name", "species"]
+}
+
+> {% client.test("Test3", () => client.assert(response.status === 200)); %}
+
+
+### Test4: Exact species matching (200)
+POST http://localhost:49188/api/shelter-pets
+Content-Type: application/json
+
+{
+  "filters": [
+    {"attribute": "species", "operator": "=", "value": "Dog"}
+  ],
+  "columns": ["petId", "name", "species"]
+}
+
+> {% client.test("Test4", () => client.assert(response.status === 200)); %}
+
+
+### Test5: Partial name matching (200)
+POST http://localhost:49188/api/shelter-pets
+Content-Type: application/json
+
+{
+  "filters": [
+    {"attribute": "name", "operator": "=", "value": "a"}
+  ],
+  "columns": ["petId", "name"]
+}
+
+> {% client.test("Test5", () => client.assert(response.status === 200)); %}
+
+
+### Test6: Numeric and date filters with AND (200)
+POST http://localhost:49188/api/shelter-pets
+Content-Type: application/json
+
+{
+  "filters": [
+    {"attribute": "petId", "operator": ">=", "value": 1},
+    {"clause": "AND", "attribute": "intakeDate", "operator": ">=", "value": "2020-01-01"}
+  ],
+  "columns": ["petId", "intakeDate"]
+}
+
+> {% client.test("Test6", () => client.assert(response.status === 200)); %}
+
+
+### Test7: Mixed AND/OR filters (200)
+POST http://localhost:49188/api/shelter-pets
+Content-Type: application/json
+
+{
+  "filters": [
+    {"attribute": "species", "operator": "=", "value": "Dog"},
+    {"clause": "OR", "attribute": "species", "operator": "=", "value": "Cat"},
+    {"clause": "AND", "attribute": "sex", "operator": "=", "value": "Female"}
+  ],
+  "columns": ["petId", "species", "sex"]
+}
+
+> {% client.test("Test7", () => client.assert(response.status === 200)); %}
+
+
+### Test8: Filter with no matching pets, return empty array (200)
+POST http://localhost:49188/api/shelter-pets
+Content-Type: application/json
+
+{
+  "filters": [
+    {"attribute": "petId", "operator": ">", "value": 900000000}
+  ],
+  "columns": ["petId"]
+}
+
+> {% client.test("Test8", () => client.assert(response.status === 200)); %}
+
+
+### Test9: Missing required filters and columns (400)
+POST http://localhost:49188/api/shelter-pets
+Content-Type: application/json
+
+{}
+
+> {% client.test("Test9", () => client.assert(response.status === 400)); %}
+
+
+### Test10: Invalid parameter type, filters must be an array (400)
+POST http://localhost:49188/api/shelter-pets
+Content-Type: application/json
+
+{
+  "filters": {},
+  "columns": []
+}
+
+> {% client.test("Test10", () => client.assert(response.status === 400)); %}
+
+
+### Test11: Unsupported filter attribute (400)
+POST http://localhost:49188/api/shelter-pets
+Content-Type: application/json
+
+{
+  "filters": [
+    {"attribute": "salary", "operator": "=", "value": 100}
+  ],
+  "columns": []
+}
+
+> {% client.test("Test11", () => client.assert(response.status === 400)); %}
+
+
+### Test12: Unsupported operator for species (400)
+POST http://localhost:49188/api/shelter-pets
+Content-Type: application/json
+
+{
+  "filters": [
+    {"attribute": "species", "operator": ">", "value": "Dog"}
+  ],
+  "columns": []
+}
+
+> {% client.test("Test12", () => client.assert(response.status === 400)); %}
+
+
+### Test13: Missing AND/OR clause in second filter (400)
+POST http://localhost:49188/api/shelter-pets
+Content-Type: application/json
+
+{
+  "filters": [
+    {"attribute": "species", "operator": "=", "value": "Dog"},
+    {"attribute": "sex", "operator": "=", "value": "Male"}
+  ],
+  "columns": []
+}
+
+> {% client.test("Test13", () => client.assert(response.status === 400)); %}
+
+
+### Test14: Invalid date and enumeration values (400)
+POST http://localhost:49188/api/shelter-pets
+Content-Type: application/json
+
+{
+  "filters": [
+    {"attribute": "birthDate", "operator": "=", "value": "2026-02-30"},
+    {"clause": "AND", "attribute": "sex", "operator": "=", "value": "Other"}
+  ],
+  "columns": []
+}
+
+> {% client.test("Test14", () => client.assert(response.status === 400)); %}
+
+
+### Test15: Unsupported projection column (400)
+POST http://localhost:49188/api/shelter-pets
+Content-Type: application/json
+
+{
+  "filters": [],
+  "columns": ["petId", "salary"]
+}
+
+> {% client.test("Test15", () => client.assert(response.status === 400)); %}
+
+### Test 16: Invalid species (400)
+POST http://localhost:49188/api/shelter-pets
+Content-Type: application/json
+
+{
+  "filters": [
+    {
+      "attribute": "species",
+      "operator": "=",
+      "value": "NonexistentSpecies_304"
+    }
+  ],
+  "columns": ["petId", "name", "species"]
+}
+
+> {% client.test("2.1 Invalid Species", () => client.assert(response.status === 400)); %}
+
+
+### API 2: GET /api/shelter-pets/:petId
+
+### Test1: Valid sheltered pet (200)
+GET http://localhost:49188/api/shelter-pets/6
+
+> {% client.test("Test1", () => client.assert(response.status === 200)); %}
+
+
+### Test2: Another valid sheltered pet (200)
+GET http://localhost:49188/api/shelter-pets/8
+
+> {% client.test("Test2", () => client.assert(response.status === 200)); %}
+
+
+### Test3: Nonexistent sheltered pet (404)
+GET http://localhost:49188/api/shelter-pets/999999
+
+> {% client.test("Test3", () => client.assert(response.status === 404)); %}
+
+
+### Test4: Invalid petId with string (400)
+GET http://localhost:49188/api/shelter-pets/abc
+
+> {% client.test("Test4", () => client.assert(response.status === 400)); %}
+
+
+### Test5: Invalid petId with 0 (400)
+GET http://localhost:49188/api/shelter-pets/0
+
+> {% client.test("Test5", () => client.assert(response.status === 400)); %}
+
+
+### API 3: GET /api/sheters
+
+### Test1: No filters, return all shelters (200)
+GET http://localhost:49188/api/shelters
+
+> {% client.test("Test1", () => client.assert(response.status === 200)); %}
+
+
+### Test2: Filter by species with default minCount (200)
+GET http://localhost:49188/api/shelters?species=Dog
+
+> {% client.test("Test2", () => client.assert(response.status === 200)); %}
+
+
+### Test3: Filter by species and minCount (200)
+GET http://localhost:49188/api/shelters?species=Dog&minCount=2
+
+> {% client.test("Test3", () => client.assert(response.status === 200)); %}
+
+
+### Test4: List shelters offering all specified services (200)
+GET http://localhost:49188/api/shelters?services=Pet%20Adoption,Pet%20Care%20Service
+
+> {% client.test("Test4", () => client.assert(response.status === 200)); %}
+
+
+### Test5: Combined species and services filters (200)
+GET http://localhost:49188/api/shelters?species=Dog&minCount=1&services=Pet%20Adoption,Shelter%20Visit
+
+> {% client.test("Test5", () => client.assert(response.status === 200)); %}
+
+
+### Test6: minCount without species (400)
+GET http://localhost:49188/api/shelters?minCount=2
+
+> {% client.test("Test6", () => client.assert(response.status === 400)); %}
+
+
+### Test7: Invalid service (400)
+GET http://localhost:49188/api/shelters?services=NonexistentService_304
+
+> {% client.test("Test8", () => client.assert(response.status === 400)); %}
+
+### Test9: Filter shelters offering only a subset of available services (200)
+GET http://localhost:49188/api/shelters?services=Shelter%20Visit,Pet%20Care%20Service
+
+> {% client.test("Test9", () => client.assert(response.status === 200)); %}
+
+### Test 10: Invalid species (400)
+GET http://localhost:49188/api/shelters?species=NonexistentSpecies_304
+
+> {% client.test("2.3 Invalid Species", () => client.assert(response.status === 400)); %}
+
+
+### API 4： GET /api/species
+### Test1: Get all species (200)
+GET http://localhost:49188/api/species
+
+> {% client.test("Test1", () => client.assert(response.status === 200)); %}
+
+
+### Test2: Unexpected query parameter (400)
+GET http://localhost:49188/api/species?species=Dog
+
+> {% client.test("Test2", () => client.assert(response.status === 400)); %}
