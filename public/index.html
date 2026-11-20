@@ -49,10 +49,10 @@
         <div class="sub-tabs">
             <button type="button" class="sub-tab active" data-subview="shelters-subview">Shelters</button>
             <button type="button" class="sub-tab" data-subview="sheltered-pets-subview">Sheltered Pets</button>
-            <button type="button" class="sub-tab" data-subviw="species-subview">Species</button>
+            <button type="button" class="sub-tab" data-subview="species-subview">Species</button>
         </div>
 
-        <!-- View 1 Shelters-->
+        <!-- sub-view 1 Shelters-->
         <div id="shelters-subview" class="sub-view active">
             <div class="filter-card">
                 <div class="filter-header">
@@ -111,9 +111,86 @@
                             <th>Total Pets</th>
                         </tr>
                     </thead>
+                    <tbody id="sheltersTableBody"></tbody>
                 </table>
             </div>
         </div>
+        
+        <!-- sub-view 2 Sheltered Pets-->
+        <div id="sheltered-pets-subview" class="sub-view">
+            <div class="filter-card">
+                <div class="filter-header">
+                    <h3>Search &amp; Filters</h3>
+                    <div class="filter-header-actions">
+                        <button type="button" id="addPetFilterRow" class="btn-secondary">+ Add Conditions</button>
+                        <button type="button" id="resetPetFilters" class="btn-secondary">Reset Filters</button>
+                        <button type="button" id="applyPetFilters" class="btn-primary">Search</button>
+                    </div>
+                </div>
+
+                <div id="petFilterRows" class="filter-rows-container">
+                    <!-- JS will add subsequent rows with AND/OR dropdown -->
+                    <div class="filter-condition-row">
+                        <span class="clause-placeholder">Where</span>
+
+                        <select class="filter-input attr-select">
+                            <option value="species">Species</option>
+                            <option value="name">Name</option>
+                            <option value="petId">Pet ID</option>
+                            <option value="sex">Sex</option>
+                            <option value="birthDate">Birth Date</option>
+                            <option value="intakeDate">Intake Date</option>
+                            <option value="intakeType">Intake Type</option>
+                            <option value="adoptionStatus">Adoption Status</option>
+                            <option value="shelterName">Shelter Name</option>
+                        </select>
+
+                        <select class="filter-input op-select">
+                            <option value="=">=</option>
+                        </select>
+
+                        <div class="val-input-wrapper">
+                            <input type="text" class="filter-input val-input" placeholder="Enter value...">
+                        </div>
+                    </div> 
+                </div>
+            </div>
+
+                <div class="table-toolbar">
+                    <div class="table-title-group">
+                        <h3>Sheltered Pets <span class="hint-text">(Click a row for full pet &amp; shelter details)</span></h3>
+                        <span id="petCountBadge" class="count-badge">0 records</span>
+                    </div>
+
+                    <div class="table-actions">
+                        <div class="dropdown-wrapper">
+                            <button type="button" id="petColumnsBtn" class="btn-secondary">Columns ▾</button>
+                            <div id="petColumnsMenu" class="columns-dropdown">
+                                <label><input type="checkbox" value="petId" checked> Pet ID</label>
+                                <label><input type="checkbox" value="name" checked> Name</label>
+                                <label><input type="checkbox" value="species" checked> Species</label>
+                                <label><input type="checkbox" value="sex" checked> Sex</label>
+                                <label><input type="checkbox" value="birthDate" checked> Birth Date</label>
+                                <label><input type="checkbox" value="intakeDate" checked> Intake Date</label>
+                                <label><input type="checkbox" value="intakeType" checked> Intake Type</label>
+                                <label><input type="checkbox" value="adoptionStatus" checked> Adoption Status</label>
+                                <label><input type="checkbox" value="shelterName" checked> Shelter Name</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <table id="petsTable" class="data-table">
+                        <thead>
+                            <tr id="petsTableHead"></tr>
+                        </thead>
+                        <tbody id="petsTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+
+
             <h2>Show Team36 Demotable</h2>
         <table id="demotable" border="1">
             <thead>
@@ -168,49 +245,6 @@
     
         <!-- ===================================================================================== -->
 
-        <div id="sheltered-pets-subview" class="sub-view">
-            <div class="filter-card">
-                <div class="filter-header">
-                    <h3>Search &amp; Filters</h3>
-                    <button type="button" id="resetPetFilters" class="btn-secondary">Reset Filters</button>
-                </div>
-            
-                <div class="filter-grid">
-                    <div class="filter-field">
-                        <label for="petSearchInput">Search</label>
-                        <input type="text" id="petSearchInput" class="filter-input" placeholder="Search records...">
-                    </div>
-            
-                    <div class="filter-field">
-                        <label for="petSpeciesFilter">Species</label>
-                        <select id="petSpeciesFilter" class="filter-input">
-                            <option value="all">All species</option>
-                            <option value="Dog">Dog</option>
-                            <option value="Cat">Cat</option>
-                            <option value="Rabbit">Rabbit</option>
-                        </select>
-                    </div>
-            
-                    <div class="filter-field">
-                        <label for="petShelterFilter">Shelter</label>
-                        <select id="petShelterFilter" class="filter-input">
-                            <option value="all">All shelters</option>
-                        </select>
-                    </div>
-            
-                    <div class="filter-field">
-                        <label for="petStatusFilter">Adoption Status</label>
-                        <select id="petStatusFilter" class="filter-input">
-                            <option value="all">All statuses</option>
-                            <option value="Available">Available</option>
-                            <option value="Pending">Pending</option>
-                            <option value="Adopted">Adopted</option>
-                        </select>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <!-- Shelters tables and sheltered pets filters here-->
         
     </main>
     

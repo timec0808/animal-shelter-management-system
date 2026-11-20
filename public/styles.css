@@ -340,6 +340,135 @@ button:active {
     cursor: pointer;
 }
 
+/* PRIMARY BUTTON & HEADER ACTIONS */
+.filter-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-primary {
+    background-color: #2563eb;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 8px 16px;
+    border: 1px solid #2563eb;
+    border-radius: 8px;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.btn-primary:hover {
+    background-color: #1d4ed8;
+    border-color: #1d4ed8;
+}
+
+/* DYNAMIC WHERE CONDITION ROWS */
+.filter-rows-container {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.filter-condition-row {
+    display: grid;
+    grid-template-columns: 72px 1.2fr 70px 1.8fr auto;
+    align-items: center;
+    gap: 10px;
+}
+
+.clause-placeholder {
+    font-size: 13px;
+    font-weight: 600;
+    color: #6b7280;
+    text-align: center;
+}
+
+.val-input-wrapper {
+    width: 100%;
+}
+
+/* TABLE TOOLBAR & COLUMN DROPDOWN */
+.table-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.table-title-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.table-title-group h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: #111827;
+    margin: 0;
+}
+
+.hint-text {
+    font-size: 12px;
+    font-weight: 400;
+    color: #6b7280;
+}
+
+.count-badge {
+    font-size: 12px;
+    font-weight: 600;
+    color: #4b5563;
+    background-color: #f3f4f6;
+    padding: 3px 10px;
+    border-radius: 999px;
+}
+
+.dropdown-wrapper {
+    position: relative;
+}
+
+.columns-dropdown {
+    display: none;
+    position: absolute;
+    right: 0;
+    top: calc(100% + 6px);
+    min-width: 190px;
+    background-color: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    padding: 8px;
+    z-index: 20;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.columns-dropdown.open {
+    display: flex;
+}
+
+.columns-dropdown label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 8px;
+    font-size: 13px;
+    color: #374151;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.columns-dropdown label:hover {
+    background-color: #f3f4f6;
+}
+
+.columns-dropdown input[type="checkbox"] {
+    width: auto;
+    margin: 0;
+    accent-color: #2563eb;
+}
+
 /* INPUT STYLES */
 input:not([type="checkbox"]), textarea {
     width: 100%;
