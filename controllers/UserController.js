@@ -4,30 +4,14 @@ const {
     validDate,
     validPositiveInteger,
     validFields
-} = require('../utils/validation/validation');
+} = require('../utils/validation');
 
+const { respond, handleError } = require('../utils/ControllerUtils');
 const ServiceError = require('../utils/ServiceError');
 
 class UserController {
     constructor(service) {
         this.service = service;
-    }
-
-    respond(res, status, msg, data = null) {
-        return res.status(status).json({
-            success: status < 400,
-            msg,
-            data
-        });
-    }
-
-    handleError(res, error) {
-        if (error instanceof ServiceError) {
-            return this.respond(res, error.statusCode, error.message);
-        }
-
-        console.error(error);
-        return this.respond(res, 500, 'Internal server error');
     }
 
     async getUserProfile(req, res) {
@@ -44,9 +28,9 @@ class UserController {
             }
 
             const data = await this.service.getUserProfile(email, password);
-            return this.respond(res, 200, 'Profile retrieved successfully', data);
+            return respond(res, 200, 'Profile retrieved successfully', data);
         } catch (error) {
-            return this.handleError(res, error);
+            return handleError(res, error);
         }
     }
 
@@ -69,9 +53,9 @@ class UserController {
             }
 
             const data = await this.service.registerUser(req.body);
-            return this.respond(res, 201, 'User registered successfully', data);
+            return respond(res, 201, 'User registered successfully', data);
         } catch (error) {
-            return this.handleError(res, error);
+            return handleError(res, error);
         }
     }
 
@@ -106,9 +90,9 @@ class UserController {
                 email, password, updates
             );
 
-            return this.respond(res, 200, 'Profile updated successfully', data);
+            return respond(res, 200, 'Profile updated successfully', data);
         } catch (error) {
-            return this.handleError(res, error);
+            return handleError(res, error);
         }
     }
 
@@ -126,9 +110,9 @@ class UserController {
             }
 
             const data = await this.service.getOwnedPets(email, password);
-            return this.respond(res, 200, 'Owned pets retrieved successfully', data);
+            return respond(res, 200, 'Owned pets retrieved successfully', data);
         } catch (error) {
-            return this.handleError(res, error);
+            return handleError(res, error);
         }
     }
 
@@ -159,9 +143,9 @@ class UserController {
                 email, password, petData
             );
 
-            return this.respond(res, 201, 'Owned pet added successfully', data);
+            return respond(res, 201, 'Owned pet added successfully', data);
         } catch (error) {
-            return this.handleError(res, error);
+            return handleError(res, error);
         }
     }
 
@@ -200,9 +184,9 @@ class UserController {
                 updates
             );
 
-            return this.respond(res, 200, 'Owned pet updated successfully', data);
+            return respond(res, 200, 'Owned pet updated successfully', data);
         } catch (error) {
-            return this.handleError(res, error);
+            return handleError(res, error);
         }
     }
 
@@ -226,9 +210,9 @@ class UserController {
                 password
             );
 
-            return this.respond(res, 200, 'Owned pet deleted successfully');
+            return respond(res, 200, 'Owned pet deleted successfully');
         } catch (error) {
-            return this.handleError(res, error);
+            return handleError(res, error);
         }
     }
 }

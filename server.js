@@ -2,15 +2,21 @@ const SampleRepository = require('./repositories/SampleRepository');
 const UserRepository = require('./repositories/UserRepository');
 const PostalCodeRepository = require('./repositories/PostalCodeRepository');
 const PetRepository = require('./repositories/PetRepository');
+const ShelterRepository = require('./repositories/ShelterRepository');
+const SpeciesRepository = require('./repositories/SpeciesRepository');
+const ServiceRepository = require('./repositories/ServiceRepository');
 
 const SampleService = require('./services/SampleService');
 const UserService = require('./services/UserService');
+const PetBrowsingService = require('./services/PetBrowsingService');
 
 const SampleController = require('./controllers/SampleController');
 const UserController = require('./controllers/UserController');
+const PetBrowsingController = require('./controllers/PetBrowsingController');
 
 const createSampleRouter = require('./routers/SampleRouter');
 const createUserRouter = require('./routers/UserRouter');
+const createPetBrowsingRouter = require('./routers/PetBrowsingRouter');
 
 const { initializeConnectionPool } = require('./utils/oracleDB');
 
@@ -44,17 +50,21 @@ const sampleController = new SampleController(sampleService);
 const userRepository = new UserRepository();
 const postalCodeRepository = new PostalCodeRepository();
 const petRepository = new PetRepository();
-const userService = new UserService(
-    userRepository,
-    postalCodeRepository,
-    petRepository
-);
+const shelterRepository = new ShelterRepository();
+const speciesRepository = new SpeciesRepository();
+const serviceRepository = new ServiceRepository();
+
+const userService = new UserService(userRepository, postalCodeRepository, petRepository);
+const petBrowsingService = new PetBrowsingService(petRepository, shelterRepository, speciesRepository, serviceRepository, postalCodeRepository);
+
 const userController = new UserController(userService);
+const petBrowsingController = new PetBrowsingController(petBrowsingService);
 
 // mount the router
 // app.use('/', appController);
 app.use('/', createSampleRouter(sampleController));
 app.use('/api/users', createUserRouter(userController));
+app.use('/api', createPetBrowsingRouter(petBrowsingController));
 
 // ----------------------------------------------------------
 // Starting the server
