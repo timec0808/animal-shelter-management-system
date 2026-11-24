@@ -1,6 +1,15 @@
 const oracledb = require('oracledb');
 
 class SpeciesRepository { 
+
+    async existsByName(connection, species) {
+        const result = await connection.execute(
+            `SELECT 1 FROM Species WHERE species = :species`,
+            { species }
+        );
+
+        return result.rows.length > 0;
+    }
     
     async findAllWithShelterAverage(connection) {
         const result = await connection.execute(

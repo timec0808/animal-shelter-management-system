@@ -1,7 +1,7 @@
 const { withOracleDB } = require('../utils/oracleDB');
 const ServiceError = require('../utils/ServiceError');
 
-// All input parameters are assumed to be valid, parameter validation is handled by the Controller layer.
+// The Controller validates parameter formats.
 class PetBrowsingService {
     constructor(
         petRepository,
@@ -30,6 +30,12 @@ class PetBrowsingService {
      */
     async getShelteredPets(filters, columns) {
         return await withOracleDB(async (connection) => {
+            for (const filter of filters) {
+                if (filter.attribute === 'species') {
+                    await this.validateSpecies(connection, filter.value);
+                }
+            }
+
             return await this.petRepository.findShelteredPets(
                 connection,
                 filters,
@@ -98,6 +104,20 @@ class PetBrowsingService {
      */
     async getAllShelters(species, minCount, services) {
         return await withOracleDB(async (connection) => {
+            if (species !== null) {
+                await this.validateSpecies(connection, species);
+            }
+
+            if (services !== null) {
+                const existingNames = await this.serviceRepository.findExistingNames(
+                    connection,
+                    services
+                );
+                if (services.some(name => !existingNames.includes(name))) {
+                    throw new ServiceError(400, 'Unknown service');
+                }
+            }
+
             let matchingNames = null;
 
             if (species !== null) {
@@ -127,6 +147,12 @@ class PetBrowsingService {
 
             return { shelters };
         });
+    }
+
+    async validateSpecies(connection, species) {
+        if (!(await this.speciesRepository.existsByName(connection, species))) {
+            throw new ServiceError(400, 'Unknown species');
+        }
     }
 
     /**
