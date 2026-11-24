@@ -12,163 +12,151 @@
  * 
  */
 
+document.addEventListener('DOMContentLoaded', () => {
+    const speciesSelect = document.getElementById('shelterSpeciesFilter');
+    const minCountInput = document.getElementById('shelterMinCountInput');
+    const servicesGroup = document.getElementById('shelterServicesGroup');
+    const applyBtn = document.getElementById('applyShelterFilters');
+    const resetBtn = document.getElementById('resetShelterFilters');
+    const countBadge = document.getElementById('shelterCountBadge');
+    const tableBody = document.getElementById('sheltersTableBody');
 
-// This function checks the database connection and updates its status on the frontend.
-async function checkDbConnection() {
-    const statusElem = document.getElementById('dbStatus');
-    const loadingGifElem = document.getElementById('loadingGif');
+    // Populate the Species dropdown from GET /api/species
+    async function loadSpeciesOptions() {
+        try {
+            const res = await fetch('/api/species');
+            const result = await res.json();
 
-    const response = await fetch('/check-db-connection', {
-        method: "GET"
-    });
+            if (!res.ok || !result.success) {
+                throw new Error(result.msg || 'Failed to load species');
+            }
 
-    // Hide the loading GIF once the response is received.
-    loadingGifElem.style.display = 'none';
-    // Display the statusElem's text in the placeholder.
-    statusElem.style.display = 'inline';
+            result.data.species.forEach(item => {
+                const option = document.createElement('option');
+                option.value = item.species;
+                option.textContent = item.species;
+                speciesSelect.appendChild(option);
+            });
+        } catch (err) {
+            console.error('Error loading species dropdown:', err);
+        }
+    }
 
-    response.text()
-    .then((text) => {
-        statusElem.textContent = text;
-    })
-    .catch((error) => {
-        statusElem.textContent = 'connection timed out';  // Adjust error handling if required.
-    });
-}
+    // Fetch shelters from GET /api/shelters using active filters
+    async function fetchAndRenderShelters() {
+        const params = new URLSearchParams();
 
-// Fetches data from the demotable and displays it.
-async function fetchAndDisplayUsers() {
-    const tableElement = document.getElementById('demotable');
-    const tableBody = tableElement.querySelector('tbody');
+        const species = speciesSelect.value;
+        const minCountRaw = minCountInput.value.trim();
 
-    const response = await fetch('/demotable', {
-        method: 'GET'
-    });
+        // Only send species and minCount when a specific species is selected
+        if (species) {
+            params.append('species', species);
+            if (minCountRaw !== '') {
+                const parsedMin = Number(minCountRaw);
+                if (!Number.isInteger(parsedMin) || parsedMin <= 0) {
+                    alert('Min Pets of Species must be a positive integer.');
+                    return;
+                }
+                params.append('minCount', parsedMin);
+            }
+        }
 
-    const responseData = await response.json();
-    const demotableContent = responseData.data;
+        // Collect all checked service values for relational division
+        const selectedServices = Array.from(
+            servicesGroup.querySelectorAll('input[type="checkbox"]:checked')
+        ).map(cb => cb.value);
 
-    // Always clear old, already fetched data before new fetching process.
-    if (tableBody) {
+        if (selectedServices.length > 0) {
+            params.append('services', selectedServices.join(','));
+        }
+
+        const queryString = params.toString();
+        const url = queryString ? `/api/shelters?${queryString}` : '/api/shelters';
+
+        try {
+            const res = await fetch(url);
+            const result = await res.json();
+
+            if (!res.ok || !result.success) {
+                alert(result.msg || 'Failed to fetch shelters.');
+                return;
+            }
+
+            renderSheltersTable(result.data.shelters);
+        } catch (err) {
+            console.error('Error fetching shelters:', err);
+            alert('Network error while loading shelters.');
+        }
+    }
+
+    // Render rows into #sheltersTableBody and update #shelterCountBadge
+    function renderSheltersTable(shelters) {
+        const label = shelters.length === 1 ? '1 record' : `${shelters.length} records`;
+        countBadge.textContent = label;
         tableBody.innerHTML = '';
-    }
 
-    demotableContent.forEach(user => {
-        const row = tableBody.insertRow();
-        user.forEach((field, index) => {
-            const cell = row.insertCell(index);
-            cell.textContent = field;
+        if (shelters.length === 0) {
+            tableBody.innerHTML = `
+                <tr>
+                    <td colspan="7" style="text-align: center;">No shelters found.</td>
+                </tr>
+            `;
+            return;
+        }
+
+        shelters.forEach(shelter => {
+            const tr = document.createElement('tr');
+            const fullAddress = `${shelter.houseNumber} ${shelter.street}`;
+
+            tr.innerHTML = `
+                <td>${escapeHtml(shelter.name)}</td>
+                <td>${escapeHtml(fullAddress)}</td>
+                <td>${escapeHtml(shelter.city)}</td>
+                <td>${escapeHtml(shelter.province)}</td>
+                <td>${escapeHtml(shelter.postalCode)}</td>
+                <td>${escapeHtml(shelter.phone)}</td>
+                <td>${shelter.petCount}</td>
+            `;
+            tableBody.appendChild(tr);
         });
-    });
-}
-
-// This function resets or initializes the demotable.
-async function resetDemotable() {
-    const response = await fetch("/initiate-demotable", {
-        method: 'POST'
-    });
-    const responseData = await response.json();
-
-    if (responseData.success) {
-        const messageElement = document.getElementById('resetResultMsg');
-        messageElement.textContent = "demotable initiated successfully!";
-        fetchTableData();
-    } else {
-        alert("Error initiating table!");
     }
-}
 
-// Inserts new records into the demotable.
-async function insertDemotable(event) {
-    event.preventDefault();
+    function escapeHtml(val) {
+        if (val === null || val === undefined) return '';
+        return String(val)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;');
+    }
 
-    const idValue = document.getElementById('insertId').value;
-    const nameValue = document.getElementById('insertName').value;
-
-    const response = await fetch('/insert-demotable', {
-        method: 'POST',
-        headers: {
-            'Content-Type': 'application/json'
-        },
-        body: JSON.stringify({
-            id: idValue,
-            name: nameValue
-        })
+    // Toggle #shelterMinCountInput based on whether a species is chosen
+    speciesSelect.addEventListener('change', () => {
+        const hasSpecies = Boolean(speciesSelect.value);
+        minCountInput.disabled = !hasSpecies;
+        if (!hasSpecies) {
+            minCountInput.value = '';
+        }
     });
 
-    const responseData = await response.json();
-    const messageElement = document.getElementById('insertResultMsg');
-
-    if (responseData.success) {
-        messageElement.textContent = "Data inserted successfully!";
-        fetchTableData();
-    } else {
-        messageElement.textContent = "Error inserting data!";
-    }
-}
-
-// Updates names in the demotable.
-async function updateNameDemotable(event) {
-    event.preventDefault();
-
-    const oldNameValue = document.getElementById('updateOldName').value;
-    const newNameValue = document.getElementById('updateNewName').value;
-
-    const response = await fetch('/update-name-demotable', {
-        method: 'POST',
-        headers: {
-            'Content-Type': 'application/json'
-        },
-        body: JSON.stringify({
-            oldName: oldNameValue,
-            newName: newNameValue
-        })
+    // Search button
+    applyBtn.addEventListener('click', () => {
+        fetchAndRenderShelters();
     });
 
-    const responseData = await response.json();
-    const messageElement = document.getElementById('updateNameResultMsg');
-
-    if (responseData.success) {
-        messageElement.textContent = "Name updated successfully!";
-        fetchTableData();
-    } else {
-        messageElement.textContent = "Error updating name!";
-    }
-}
-
-// Counts rows in the demotable.
-// Modify the function accordingly if using different aggregate functions or procedures.
-async function countDemotable() {
-    const response = await fetch("/count-demotable", {
-        method: 'GET'
+    // Reset button
+    resetBtn.addEventListener('click', () => {
+        speciesSelect.value = '';
+        minCountInput.value = '';
+        minCountInput.disabled = true;
+        servicesGroup.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+            cb.checked = false;
+        });
+        fetchAndRenderShelters();
     });
 
-    const responseData = await response.json();
-    const messageElement = document.getElementById('countResultMsg');
-
-    if (responseData.success) {
-        const tupleCount = responseData.count;
-        messageElement.textContent = `The number of tuples in demotable: ${tupleCount}`;
-    } else {
-        alert("Error in count demotable!");
-    }
-}
-
-
-// ---------------------------------------------------------------
-// Initializes the webpage functionalities.
-// Add or remove event listeners based on the desired functionalities.
-window.onload = function() {
-    checkDbConnection();
-    fetchTableData();
-    document.getElementById("resetDemotable").addEventListener("click", resetDemotable);
-    document.getElementById("insertDemotable").addEventListener("submit", insertDemotable);
-    document.getElementById("updataNameDemotable").addEventListener("submit", updateNameDemotable);
-    document.getElementById("countDemotable").addEventListener("click", countDemotable);
-};
-
-// General function to refresh the displayed table data. 
-// You can invoke this after any table-modifying operation to keep consistency.
-function fetchTableData() {
-    fetchAndDisplayUsers();
-}
+    // Initial load
+    loadSpeciesOptions();
+    fetchAndRenderShelters();
+});
