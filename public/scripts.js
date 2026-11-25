@@ -595,8 +595,8 @@ document.addEventListener('DOMContentLoaded', () => {
         speciesList.forEach(item => {
             const tr = document.createElement('tr');
             const avgPets =
-                item.avgPetsPerShelter !== null && item.avgPetsPerShelter !== undefined
-                    ? Number(item.avgPetsPerShelter).toFixed(2)
+                item.shelter_avg_count !== null && item.shelter_avg_count !== undefined
+                    ? Number(item.shelter_avg_count).toFixed(2)
                     : '0.00';
     
             tr.innerHTML = `
