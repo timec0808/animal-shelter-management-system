@@ -608,6 +608,365 @@ document.addEventListener('DOMContentLoaded', () => {
             speciesTableBody.appendChild(tr);
         });
     }
+    
+    const USER_API = {
+        profile: '/api/users/profile',   // GET (login/load), PUT (update)
+        register: '/api/users/register', // POST
+        pets: '/api/users/pets'          // GET, POST, PUT /:petId, DELETE /:petId
+    };
+
+    let authCredentials = null; // { email, password }
+
+    const authSection = document.getElementById('auth-section');
+    const profileSection = document.getElementById('profile-section');
+
+    // Login inputs
+    const loginEmailInput = document.getElementById('login-email');
+    const loginPasswordInput = document.getElementById('login-password');
+    const loginBtn = document.getElementById('login-btn');
+    const loginError = document.getElementById('login-error');
+
+    // Register inputs
+    const regEmailInput = document.getElementById('reg-email');
+    const regPasswordInput = document.getElementById('reg-password');
+    const regNameInput = document.getElementById('reg-name');
+    const regPhoneInput = document.getElementById('reg-phone');
+    const regHouseNumberInput = document.getElementById('reg-houseNumber');
+    const regStreetInput = document.getElementById('reg-street');
+    const regCityInput = document.getElementById('reg-city');
+    const regPostalCodeInput = document.getElementById('reg-postalCode');
+    const regProvinceInput = document.getElementById('reg-province');
+    const regBtn = document.getElementById('reg-btn');
+    const regError = document.getElementById('reg-error');
+
+    // Profile edit inputs
+    const displayEmailSpan = document.getElementById('display-email');
+    const editNameInput = document.getElementById('edit-name');
+    const editPhoneInput = document.getElementById('edit-phone');
+    const editHouseNumberInput = document.getElementById('edit-houseNumber');
+    const editStreetInput = document.getElementById('edit-street');
+    const editCityInput = document.getElementById('edit-city');
+    const editPostalCodeInput = document.getElementById('edit-postalCode');
+    const editProvinceInput = document.getElementById('edit-province');
+    const saveProfileBtn = document.getElementById('save-profile-btn');
+    const profileMsg = document.getElementById('profile-msg');
+
+    // Owned pets elements
+    const petsListContainer = document.getElementById('pets-list');
+    const newPetNameInput = document.getElementById('new-pet-name');
+    const newPetSpeciesInput = document.getElementById('new-pet-species');
+    const newPetSexSelect = document.getElementById('new-pet-sex');
+    const addPetBtn = document.getElementById('add-pet-btn');
+
+    function populateProfileForm(user) {
+        displayEmailSpan.textContent = user.email || authCredentials.email;
+        editNameInput.value = user.name || '';
+        editPhoneInput.value = user.phone || '';
+        editHouseNumberInput.value = user.houseNumber || '';
+        editStreetInput.value = user.street || '';
+        editCityInput.value = user.city || '';
+        editPostalCodeInput.value = user.postalCode || '';
+        editProvinceInput.value = user.province || '';
+    }
+
+    function showProfileView(user) {
+        authSection.style.display = 'none';
+        profileSection.style.display = 'block';
+        populateProfileForm(user);
+        fetchAndRenderOwnedPets();
+    }
+
+    // Log In
+    loginBtn.addEventListener('click', async () => {
+        loginError.textContent = '';
+        const email = loginEmailInput.value.trim();
+        const password = loginPasswordInput.value;
+
+        if (!email || !password) {
+            loginError.textContent = 'Email and password are required.';
+            return;
+        }
+
+        try {
+            const params = new URLSearchParams({ email, password });
+            const res = await fetch(`${USER_API.profile}?${params.toString()}`);
+            const result = await res.json();
+
+            if (!res.ok || !result.success) {
+                loginError.textContent = result.msg || 'Invalid email or password.';
+                return;
+            }
+
+            authCredentials = { email, password };
+            const user = result.data?.user || result.data || {};
+            showProfileView(user);
+        } catch (err) {
+            console.error('Login error:', err);
+            loginError.textContent = 'Network error during login.';
+        }
+    });
+
+    // Register
+    regBtn.addEventListener('click', async () => {
+        regError.textContent = '';
+
+        const payload = {
+            email: regEmailInput.value.trim(),
+            password: regPasswordInput.value,
+            name: regNameInput.value.trim(),
+            phone: regPhoneInput.value.trim(),
+            houseNumber: regHouseNumberInput.value.trim(),
+            street: regStreetInput.value.trim(),
+            city: regCityInput.value.trim(),
+            postalCode: regPostalCodeInput.value.trim(),
+            province: regProvinceInput.value.trim()
+        };
+
+        if (Object.values(payload).some(val => !val)) {
+            regError.textContent = 'All registration fields are required.';
+            return;
+        }
+
+        try {
+            const res = await fetch(USER_API.register, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+            const result = await res.json();
+
+            if (!res.ok || !result.success) {
+                regError.textContent = result.msg || 'Registration failed.';
+                return;
+            }
+
+            authCredentials = { email: payload.email, password: payload.password };
+            const user = result.data?.user || result.data || payload;
+            showProfileView(user);
+        } catch (err) {
+            console.error('Registration error:', err);
+            regError.textContent = 'Network error during registration.';
+        }
+    });
+
+    // Save Profile Updates
+    saveProfileBtn.addEventListener('click', async () => {
+        if (!authCredentials) return;
+        profileMsg.textContent = '';
+
+        const payload = {
+            email: authCredentials.email,
+            password: authCredentials.password,
+            name: editNameInput.value.trim(),
+            phone: editPhoneInput.value.trim(),
+            houseNumber: editHouseNumberInput.value.trim(),
+            street: editStreetInput.value.trim(),
+            city: editCityInput.value.trim(),
+            postalCode: editPostalCodeInput.value.trim(),
+            province: editProvinceInput.value.trim()
+        };
+
+        try {
+            const res = await fetch(USER_API.profile, {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+            const result = await res.json();
+
+            if (!res.ok || !result.success) {
+                profileMsg.style.color = 'red';
+                profileMsg.textContent = result.msg || 'Failed to update profile.';
+                return;
+            }
+
+            profileMsg.style.color = 'green';
+            profileMsg.textContent = 'Profile saved!';
+            const updatedUser = result.data?.user || result.data || payload;
+            populateProfileForm(updatedUser);
+        } catch (err) {
+            console.error('Profile update error:', err);
+            profileMsg.style.color = 'red';
+            profileMsg.textContent = 'Network error while updating profile.';
+        }
+    });
+
+    // Load Owned Pets
+    async function fetchAndRenderOwnedPets() {
+        if (!authCredentials) return;
+
+        try {
+            const params = new URLSearchParams(authCredentials);
+            const res = await fetch(`${USER_API.pets}?${params.toString()}`);
+            const result = await res.json();
+
+            if (!res.ok || !result.success) {
+                petsListContainer.innerHTML = `<p style="color: red;">${escapeHtml(result.msg || 'Failed to load pets.')}</p>`;
+                return;
+            }
+
+            const pets = result.data?.pets || result.data || [];
+            renderOwnedPetsList(pets);
+        } catch (err) {
+            console.error('Error fetching owned pets:', err);
+            petsListContainer.innerHTML = '<p style="color: red;">Network error loading owned pets.</p>';
+        }
+    }
+
+    // Render Owned Pets with Inline Edit & Delete
+    function renderOwnedPetsList(pets) {
+        petsListContainer.innerHTML = '';
+
+        if (!Array.isArray(pets) || pets.length === 0) {
+            petsListContainer.innerHTML = '<p>No owned pets yet.</p>';
+            return;
+        }
+
+        const table = document.createElement('table');
+        table.border = '1';
+        table.innerHTML = `
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Species</th>
+                    <th>Sex</th>
+                    <th>Birth Date</th>
+                    <th>License ID</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        `;
+        const tbody = table.querySelector('tbody');
+
+        pets.forEach(pet => {
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+                <td>${escapeHtml(pet.petId)}</td>
+                <td><input type="text" class="owned-pet-name" value="${pet.name ? escapeHtml(pet.name) : ''}" placeholder="Optional"></td>
+                <td>${escapeHtml(pet.species)}</td>
+                <td>${escapeHtml(pet.sex)}</td>
+                <td><input type="date" class="owned-pet-birthDate" value="${pet.birthDate || ''}"></td>
+                <td><input type="text" class="owned-pet-licenseId" value="${pet.licenseId ? escapeHtml(pet.licenseId) : ''}" placeholder="Optional"></td>
+                <td>
+                    <button type="button" class="update-owned-pet-btn">Save</button>
+                    <button type="button" class="delete-owned-pet-btn">Delete</button>
+                </td>
+            `;
+
+            // PUT /api/users/pets/:petId
+            tr.querySelector('.update-owned-pet-btn').addEventListener('click', async () => {
+                const nameVal = tr.querySelector('.owned-pet-name').value.trim();
+                const birthDateVal = tr.querySelector('.owned-pet-birthDate').value;
+                const licenseIdVal = tr.querySelector('.owned-pet-licenseId').value.trim();
+
+                const body = {
+                    email: authCredentials.email,
+                    password: authCredentials.password,
+                    name: nameVal === '' ? null : nameVal,
+                    birthDate: birthDateVal === '' ? null : birthDateVal,
+                    licenseId: licenseIdVal === '' ? null : licenseIdVal
+                };
+
+                try {
+                    const res = await fetch(`${USER_API.pets}/${pet.petId}`, {
+                        method: 'PUT',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(body)
+                    });
+                    const result = await res.json();
+
+                    if (!res.ok || !result.success) {
+                        alert(result.msg || 'Failed to update pet.');
+                        return;
+                    }
+                    fetchAndRenderOwnedPets();
+                } catch (err) {
+                    console.error('Error updating owned pet:', err);
+                    alert('Network error while updating pet.');
+                }
+            });
+
+            // DELETE /api/users/pets/:petId
+            tr.querySelector('.delete-owned-pet-btn').addEventListener('click', async () => {
+                if (!confirm(`Delete ${pet.name || 'this pet'}?`)) return;
+
+                try {
+                    const res = await fetch(`${USER_API.pets}/${pet.petId}`, {
+                        method: 'DELETE',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            email: authCredentials.email,
+                            password: authCredentials.password
+                        })
+                    });
+                    const result = await res.json();
+
+                    if (!res.ok || !result.success) {
+                        alert(result.msg || 'Failed to delete pet.');
+                        return;
+                    }
+                    fetchAndRenderOwnedPets();
+                } catch (err) {
+                    console.error('Error deleting owned pet:', err);
+                    alert('Network error while deleting pet.');
+                }
+            });
+
+            tbody.appendChild(tr);
+        });
+
+        petsListContainer.appendChild(table);
+    }
+
+    // Add New Owned Pet
+    addPetBtn.addEventListener('click', async () => {
+        if (!authCredentials) return;
+
+        const nameVal = newPetNameInput.value.trim();
+        const speciesVal = newPetSpeciesInput.value.trim();
+        const sexVal = newPetSexSelect.value;
+
+        if (!speciesVal) {
+            alert('Species is required.');
+            newPetSpeciesInput.focus();
+            return;
+        }
+
+        const payload = {
+            email: authCredentials.email,
+            password: authCredentials.password,
+            species: speciesVal,
+            sex: sexVal
+        };
+
+        if (nameVal !== '') {
+            payload.name = nameVal;
+        }
+
+        try {
+            const res = await fetch(USER_API.pets, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+            const result = await res.json();
+
+            if (!res.ok || !result.success) {
+                alert(result.msg || 'Failed to add pet.');
+                return;
+            }
+
+            newPetNameInput.value = '';
+            newPetSpeciesInput.value = '';
+            newPetSexSelect.value = 'Male';
+            fetchAndRenderOwnedPets();
+        } catch (err) {
+            console.error('Error adding owned pet:', err);
+            alert('Network error while adding pet.');
+        }
+    });
 
     // Initial load
     preloadDropdownOptions();
