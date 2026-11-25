@@ -21,6 +21,9 @@ document.addEventListener('DOMContentLoaded', () => {
     const countBadge = document.getElementById('shelterCountBadge');
     const sheltersTableBody = document.getElementById('sheltersTableBody');
 
+    const speciesCountBadge = document.getElementById('speciesCountBadge');
+    const speciesTableBody = document.getElementById('speciesTableBody');
+
     // Populate the Species dropdown from GET /api/species
     async function loadSpeciesOptions() {
         try {
@@ -30,6 +33,8 @@ document.addEventListener('DOMContentLoaded', () => {
             if (!res.ok || !result.success) {
                 throw new Error(result.msg || 'Failed to load species');
             }
+
+            renderSpeciesTable(result.data.species || []);
 
             result.data.species.forEach(item => {
                 const option = document.createElement('option');
@@ -571,6 +576,38 @@ document.addEventListener('DOMContentLoaded', () => {
             fetchAndRenderPets();
         });
     });
+
+
+    function renderSpeciesTable(speciesList) {
+        speciesCountBadge.textContent =
+            speciesList.length === 1 ? '1 record' : `${speciesList.length} records`;
+        speciesTableBody.innerHTML = '';
+    
+        if (speciesList.length === 0) {
+            speciesTableBody.innerHTML = `
+                <tr>
+                    <td colspan="4" style="text-align: center;">No species found.</td>
+                </tr>
+            `;
+            return;
+        }
+    
+        speciesList.forEach(item => {
+            const tr = document.createElement('tr');
+            const avgPets =
+                item.avgPetsPerShelter !== null && item.avgPetsPerShelter !== undefined
+                    ? Number(item.avgPetsPerShelter).toFixed(2)
+                    : '0.00';
+    
+            tr.innerHTML = `
+                <td>${escapeHtml(item.species)}</td>
+                <td>${escapeHtml(item.animalClass)}</td>
+                <td>${escapeHtml(item.dietType)}</td>
+                <td>${avgPets}</td>
+            `;
+            speciesTableBody.appendChild(tr);
+        });
+    }
 
     // Initial load
     preloadDropdownOptions();
