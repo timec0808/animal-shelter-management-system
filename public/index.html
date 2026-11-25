@@ -48,7 +48,7 @@
                 <label><input type="checkbox" value="Shelter Visit"> Shelter Visit</label>
                 <label><input type="checkbox" value="Pet Care Service"> Pet Care Service</label>
                 <label><input type="checkbox" value="Lost Pet Reclaim"> Lost Pet Reclaim</label>
-                <label><input type="checkbox" value="Pet Surrender/Rehoming"> Pet Surrender/Rehoming</label>
+                <label><input type="checkbox" value="Pet Surrender/rehoming"> Pet Surrender/Rehoming</label>
             </fieldset>
 
             <br>
@@ -147,6 +147,80 @@
     <main id="user-profile-view" class="tab-view">
         <h2>User Profile</h2>
         <p>Manage your personal information, owned pets, and appointments</p>
+
+        <div id="auth-section">
+            <h3>Log In</h3>
+            <label for="login-email">Email Address:</label>
+            <input type="email" id="login-email">
+    
+            <label for="login-password">Password:</label>
+            <input type="password" id="login-password">
+            
+            <button type="button" id="login-btn">Log In</button>
+            <span id="login-error" style="color: red;"></span>
+    
+            <h3>Register</h3>
+            <label for="reg-email">Email Address:</label>
+            <input type="email" id="reg-email"><br>
+    
+            <label for="reg-password">Password:</label>
+            <input type="password" id="reg-password"><br>
+    
+            <label for="reg-name">Name:</label>
+            <input type="text" id="reg-name"><br>
+    
+            <label for="reg-phone">Phone:</label>
+            <input type="text" id="reg-phone"><br>
+    
+            <label for="reg-houseNumber">House Number:</label>
+            <input type="text" id="reg-houseNumber"><br>
+    
+            <label for="reg-street">Street:</label>
+            <input type="text" id="reg-street"><br>
+    
+            <label for="reg-city">City:</label>
+            <input type="text" id="reg-city"><br>
+    
+            <label for="reg-postalCode">Postal Code:</label>
+            <input type="text" id="reg-postalCode"><br>
+    
+            <label for="reg-province">Province:</label>
+            <input type="text" id="reg-province"><br>
+    
+            <button type="button" id="reg-btn">Register</button>
+            <span id="reg-error" style="color: red;"></span>
+        </div>
+    
+        <div id="profile-section" style="display: none;">
+            <hr>
+            <h3>My Profile (<span id="display-email"></span>)</h3>
+              
+            Name: <input type="text" id="edit-name"><br><br>
+            Phone: <input type="text" id="edit-phone"><br><br>
+            House Number: <input type="text" id="edit-houseNumber"><br><br>
+            Street: <input type="text" id="edit-street"><br><br>
+            City: <input type="text" id="edit-city"><br><br>
+            Postal Code: <input type="text" id="edit-postalCode"><br><br>
+            Province: <input type="text" id="edit-province"><br><br>
+              
+            <button type="button" id="save-profile-btn">Save Profile</button>
+            <span id="profile-msg"></span>
+              
+            <hr>
+            <h3>Owned Pets</h3>
+            <div id="pets-list"></div>
+              
+            <h4>Add New Pet</h4>
+            Name: <input type="text" id="new-pet-name"><br><br>
+            Species: <input type="text" id="new-pet-species"><br><br>
+            Sex:
+            <select id="new-pet-sex">
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Unknown">Unknown</option>
+            </select><br><br>
+            <button type="button" id="add-pet-btn">Add Pet</button>
+        </div>
     </main>
 
     <script src="scripts.js"></script>
