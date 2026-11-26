@@ -2,15 +2,17 @@ const oracledb = require('oracledb');
 
 class PetRepository {
     // Return an array of owned pets, or an empty array if none are found.
-    async findOwnedPetsByEmail(connection, email) {
+    async findOwnedPetsByEmail(connection, email, petId = null) {
+        const petFilter = petId === null ? '' : 'AND p.petId = :petId';
+        const binds = petId === null ? { email } : { email, petId };
         const result = await connection.execute(
             `SELECT p.petId, p.name, p.species, p.sex,
-                    p.birthDate, op.licenseId
+                    TO_CHAR(p.birthDate, 'YYYY-MM-DD') AS birthDate, op.licenseId
              FROM OwnedPet op 
              JOIN Pet p ON op.petId = p.petId
-             WHERE op.ownerEmail = :email
+             WHERE op.ownerEmail = :email ${petFilter}
              ORDER BY p.petId`,
-            { email },
+            binds,
             { outFormat: oracledb.OUT_FORMAT_OBJECT }
         );
 
@@ -19,9 +21,64 @@ class PetRepository {
             name: row.NAME,
             species: row.SPECIES,
             sex: row.SEX,
-            birthDate: row.BIRTHDATE? row.BIRTHDATE.toISOString().slice(0, 10) : null,
+            birthDate: row.BIRTHDATE,
             licenseId: row.LICENSEID
         }));
+    }
+
+    async lockOwnedPet(connection, email, petId) {
+        const result = await connection.execute(
+            `SELECT p.petId
+             FROM Pet p JOIN OwnedPet op ON op.petId = p.petId
+             WHERE p.petId = :petId AND op.ownerEmail = :email
+             FOR UPDATE OF p.petId`,
+            { email, petId }
+        );
+        return result.rows.length > 0;
+    }
+
+    async insertPet(connection, { name = null, species, sex, birthDate = null }) {
+        const result = await connection.execute(
+            `INSERT INTO Pet (name, species, sex, birthDate)
+             VALUES (:name, :species, :sex, TO_DATE(:birthDate, 'YYYY-MM-DD'))
+             RETURNING petId INTO :petId`,
+            { name, species, sex, birthDate, petId: { dir: oracledb.BIND_OUT, type: oracledb.NUMBER } }
+        );
+        return result.outBinds.petId[0];
+    }
+
+    async insertOwnedPet(connection, petId, email, licenseId) {
+        await connection.execute(
+            `INSERT INTO OwnedPet (petId, ownerEmail, licenseId)
+             VALUES (:petId, :email, :licenseId)`,
+            { petId, email, licenseId }
+        );
+    }
+
+    async updatePet(connection, petId, updates) {
+        const fields = ['name', 'species', 'sex', 'birthDate']
+            .filter(field => Object.hasOwn(updates, field));
+        if (fields.length === 0) return;
+
+        const assignments = fields.map(field => field === 'birthDate'
+            ? "birthDate = TO_DATE(:birthDate, 'YYYY-MM-DD')"
+            : `${field} = :${field}`).join(', ');
+        const binds = Object.fromEntries(fields.map(field => [field, updates[field]]));
+        await connection.execute(
+            `UPDATE Pet SET ${assignments} WHERE petId = :petId`,
+            { ...binds, petId }
+        );
+    }
+
+    async updateOwnedPetLicense(connection, petId, licenseId) {
+        await connection.execute(
+            `UPDATE OwnedPet SET licenseId = :licenseId WHERE petId = :petId`,
+            { petId, licenseId }
+        );
+    }
+
+    async deletePet(connection, petId) {
+        await connection.execute('DELETE FROM Pet WHERE petId = :petId', { petId });
     }
 
     async findShelteredPets(connection, filters, columns) {

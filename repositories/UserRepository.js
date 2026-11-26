@@ -20,6 +20,27 @@ class UserRepository {
 
         return result.rows[0] || null;
     }
+
+    async insertUser(connection, user) {
+        await connection.execute(
+            `INSERT INTO "User"
+                (email, passwordHash, name, phone, houseNumber, street, city, postalCode)
+             VALUES
+                (:email, :passwordHash, :name, :phone, :houseNumber, :street, :city, :postalCode)`,
+            user
+        );
+    }
+
+    async updateUser(connection, email, updates) {
+        const fields = ['passwordHash', 'name', 'phone', 'houseNumber', 'street', 'city', 'postalCode']
+            .filter(field => Object.hasOwn(updates, field));
+        const assignments = fields.map(field => `${field} = :${field}`).join(', ');
+        const binds = Object.fromEntries(fields.map(field => [field, updates[field]]));
+        await connection.execute(
+            `UPDATE "User" SET ${assignments} WHERE email = :email`,
+            { ...binds, email }
+        );
+    }
 }
 
 module.exports = UserRepository;

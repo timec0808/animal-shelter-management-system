@@ -1,11 +1,17 @@
+const { randomBytes, scrypt, timingSafeEqual } = require('node:crypto');
+const { promisify } = require('node:util');
 const { withOracleDB } = require('../utils/oracleDB');
 const ServiceError = require('../utils/ServiceError');
 
+const deriveKey = promisify(scrypt);
+const scryptOptions = { N: 32768, r: 8, p: 3, maxmem: 64 * 1024 * 1024 };
+
 class UserService {
-    constructor(userRepository, postalCodeRepository, petRepository) {
+    constructor(userRepository, postalCodeRepository, petRepository, speciesRepository) {
         this.userRepository = userRepository;
         this.postalCodeRepository = postalCodeRepository;
         this.petRepository = petRepository;
+        this.speciesRepository = speciesRepository;
     }
 
     /**
@@ -38,16 +44,7 @@ class UserService {
      */
     async getUserProfile(email, password) {
         return await withOracleDB(async (connection) => {
-            // 1. Authenticate user
-            const user = await this.userRepository.findUserByEmail(
-                connection, email
-            );
-
-            // Example assumes passwordHash stores a password hash.
-            // Replace this helper with the project's password verification utility.
-            if (!user || !(await this.verifyPassword(password, user.passwordHash))) {
-                throw new ServiceError(401, "Invalid email or password");
-            }
+            const { passwordHash, ...user } = await this.authenticateUser(connection, email, password);
 
             // 2. Retrieve province
             const province = await this.postalCodeRepository.findProvinceByPostalCode(
@@ -61,16 +58,7 @@ class UserService {
 
             // 4. Return profile data
             return {
-                user: {
-                    email: user.email,
-                    name: user.name,
-                    phone: user.phone,
-                    houseNumber: user.houseNumber,
-                    street: user.street,
-                    city: user.city,
-                    postalCode: user.postalCode,
-                    province: province
-                },
+                user: { ...user, province },
                 pets: pets || []
             };
         });
@@ -85,7 +73,17 @@ class UserService {
      *           houseNumber, street, city, postalCode, province
      */
     async registerUser(userData) {
-        // TODO: TBD
+        const { password, province, ...user } = userData;
+        return this.write(async (connection) => {
+            if (await this.userRepository.findUserByEmail(connection, user.email)) {
+                throw new ServiceError(409, 'Email already registered');
+            }
+
+            await this.ensurePostalCode(connection, user.postalCode, province);
+            const passwordHash = await this.hashPassword(password);
+            await this.userRepository.insertUser(connection, { ...user, passwordHash });
+            return { user: { ...user, province }, pets: [] };
+        }, 1, 'Email already registered');
     }
 
     /**
@@ -99,7 +97,27 @@ class UserService {
      *           street, city, postalCode, province
      */
     async updateUserProfile(email, password, updates) {
-        // TODO: TBD
+        return this.write(async (connection) => {
+            const { passwordHash, ...user } = await this.authenticateUser(connection, email, password);
+            const { newPassword, province, ...changes } = updates;
+            if (changes.postalCode !== undefined) {
+                const nextProvince = province ?? await this.postalCodeRepository.findProvinceByPostalCode(
+                    connection, user.postalCode
+                );
+                await this.ensurePostalCode(connection, changes.postalCode, nextProvince);
+            }
+
+            const databaseChanges = newPassword === undefined
+                ? changes
+                : { ...changes, passwordHash: await this.hashPassword(newPassword) };
+            await this.userRepository.updateUser(connection, email, databaseChanges);
+            const { passwordHash: updatedHash, ...updatedUser } =
+                await this.userRepository.findUserByEmail(connection, email);
+            const updatedProvince = await this.postalCodeRepository.findProvinceByPostalCode(
+                connection, updatedUser.postalCode
+            );
+            return { ...updatedUser, province: updatedProvince };
+        });
     }
 
     /**
@@ -110,7 +128,11 @@ class UserService {
      * @param {string} password
      */
     async getOwnedPets(email, password) {
-        // TODO: TBD
+        return withOracleDB(async (connection) => {
+            await this.authenticateUser(connection, email, password);
+            const pets = await this.petRepository.findOwnedPetsByEmail(connection, email);
+            return { pets };
+        });
     }
 
     /**
@@ -124,7 +146,22 @@ class UserService {
      * Optional: name, birthDate, licenseId (nullable)
      */
     async addOwnedPet(email, password, petData) {
-        // TODO: TBD
+        return this.write(async (connection) => {
+            await this.authenticateUser(connection, email, password);
+            await this.validateSpecies(connection, petData.species);
+
+            const petId = await this.petRepository.insertPet(connection, petData);
+            try {
+                await this.petRepository.insertOwnedPet(connection, petId, email, petData.licenseId ?? null);
+            } catch (error) {
+                if (error.errorNum === 1) {
+                    throw new ServiceError(409, 'License ID already exists');
+                }
+                throw error;
+            }
+            const [pet] = await this.petRepository.findOwnedPetsByEmail(connection, email, petId);
+            return pet;
+        });
     }
 
     /**
@@ -138,7 +175,21 @@ class UserService {
      * Optional: name, species, sex, birthDate, licenseId
      */
     async updateOwnedPet(petId, email, password, updates) {
-        // TODO: TBD
+        return this.write(async (connection) => {
+            await this.authenticateUser(connection, email, password);
+            await this.requireOwnedPet(connection, email, petId);
+
+            const { licenseId, ...petUpdates } = updates;
+            if (petUpdates.species !== undefined) {
+                await this.validateSpecies(connection, petUpdates.species);
+            }
+            await this.petRepository.updatePet(connection, petId, petUpdates);
+            if (licenseId !== undefined) {
+                await this.petRepository.updateOwnedPetLicense(connection, petId, licenseId);
+            }
+            const [pet] = await this.petRepository.findOwnedPetsByEmail(connection, email, petId);
+            return pet;
+        }, 1, 'License ID already exists');
     }
 
     /**
@@ -150,7 +201,69 @@ class UserService {
      * @param {string} password
      */
     async deleteOwnedPet(petId, email, password) {
-        // TODO: TBD
+        return this.write(async (connection) => {
+            await this.authenticateUser(connection, email, password);
+            await this.requireOwnedPet(connection, email, petId);
+            await this.petRepository.deletePet(connection, petId);
+        }, 2292, 'Pet cannot be deleted because it is referenced by other records');
+    }
+
+    async authenticateUser(connection, email, password) {
+        const user = await this.userRepository.findUserByEmail(connection, email);
+        if (!user || !(await this.verifyPassword(password, user.passwordHash))) {
+            throw new ServiceError(401, 'Invalid email or password');
+        }
+        return user;
+    }
+
+    async ensurePostalCode(connection, postalCode, province) {
+        let storedProvince = await this.postalCodeRepository.findProvinceByPostalCode(connection, postalCode);
+        if (storedProvince === null) {
+            try {
+                await this.postalCodeRepository.insertPostalCode(connection, postalCode, province);
+                return;
+            } catch (error) {
+                if (error.errorNum !== 1) throw error;
+                storedProvince = await this.postalCodeRepository.findProvinceByPostalCode(connection, postalCode);
+            }
+        }
+        if (storedProvince !== province) {
+            throw new ServiceError(400, 'Postal code and province do not match');
+        }
+    }
+
+    async validateSpecies(connection, species) {
+        if (!(await this.speciesRepository.existsByName(connection, species))) {
+            throw new ServiceError(400, 'Invalid species');
+        }
+    }
+
+    async requireOwnedPet(connection, email, petId) {
+        if (!(await this.petRepository.lockOwnedPet(connection, email, petId))) {
+            throw new ServiceError(404, 'Owned pet not found');
+        }
+    }
+
+    async write(action, conflictError, conflictMessage) {
+        return withOracleDB(async (connection) => {
+            try {
+                const result = await action(connection);
+                await connection.commit();
+                return result;
+            } catch (error) {
+                await connection.rollback();
+                if (conflictError !== undefined && error.errorNum === conflictError) {
+                    throw new ServiceError(409, conflictMessage);
+                }
+                throw error;
+            }
+        });
+    }
+
+    async hashPassword(password) {
+        const salt = randomBytes(16).toString('hex');
+        const key = await deriveKey(password, salt, 64, scryptOptions);
+        return `scrypt:${salt}:${key.toString('hex')}`;
     }
 
     /**
@@ -161,8 +274,15 @@ class UserService {
      * @returns {Promise<boolean>} Whether the password matches.
      */
     async verifyPassword(password, passwordHash) {
-        // TODO: TBD
-        return true;
+        // The original sample accounts store the demo password as plaintext.
+        if (passwordHash === '1234') return password === '1234';
+
+        const match = /^scrypt:([a-f0-9]{32}):([a-f0-9]{128})$/.exec(passwordHash);
+        if (!match) return false;
+
+        const [, salt, hash] = match;
+        const key = await deriveKey(password, salt, 64, scryptOptions);
+        return timingSafeEqual(key, Buffer.from(hash, 'hex'));
     }
 }
 
