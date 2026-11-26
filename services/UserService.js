@@ -21,29 +21,10 @@ class UserService {
      * @param {string} email - User's email address.
      * @param {string} password - User's password.
      *
-     * 1. Query User by email:
-     *    - If the user does not exist, return an authentication error.
-     *    - Verify password against User.passwordHash.
-     *    - If the password is incorrect, return an authentication error.
-     * 2. Query PostalCode using User.postalCode to retrieve province.
-     * 3. Query OwnedPet by ownerEmail and join Pet on petId to retrieve:
-     *    - petId, name, species, sex, birthDate, licenseId.
-     *    - Return an empty pets array if the user owns no pets.
-     * 4. Return:
-     *    - user: email, name, phone, houseNumber, street,
-     *            city, postalCode, province.
-     *    - pets: array of owned pet objects.
-     *
-     *
-     * Note: This method serves as an example to help you understand
-     *      how to implement the API specification and follow the project structure.
-     *      Since it only performs SELECT queries, rollback is not required.
-     * (You can refer to the API specification for the business logic, input parameters, return values, and possible errors.
-     * You don't need to implement parameter validation, as it is already handled in the Controller layer.)
-     * However, I can't guarantee its correctness yet, since the Controller hasn't been fully implemented or tested.
      */
     async getUserProfile(email, password) {
         return await withOracleDB(async (connection) => {
+            // 1. Authenticate user
             const { passwordHash, ...user } = await this.authenticateUser(connection, email, password);
 
             // 2. Retrieve province
@@ -274,9 +255,6 @@ class UserService {
      * @returns {Promise<boolean>} Whether the password matches.
      */
     async verifyPassword(password, passwordHash) {
-        // The original sample accounts store the demo password as plaintext.
-        if (passwordHash === '1234') return password === '1234';
-
         const match = /^scrypt:([a-f0-9]{32}):([a-f0-9]{128})$/.exec(passwordHash);
         if (!match) return false;
 

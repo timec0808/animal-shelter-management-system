@@ -406,54 +406,65 @@ VALUES ('Chirpy', 'Parrot', 'Unknown', NULL);
 
 
 -- 5. User
+-- All passwords are hashed using scrypt for security (The actual passwords are all 1234 for convenience).
 INSERT INTO "User"
 (email, passwordHash, name, phone, houseNumber, street, city, postalCode)
-VALUES ('alice@example.com', '1234', 'Alice Chen', '604-555-0101',
+VALUES ('alice@example.com', 'scrypt:9bad9a94a3eb11ec3e6d6793998acfb9:ac3ac9c6f099dfe57a06820b8ea6acc692c6b437337b3c580d1c7f08267f20e41ded7ff14e30c6f0b2d971865e323cf55d1a4130696314260acdd8ef680651a2',
+        'Alice Chen', '604-555-0101',
         '123', 'Main Street', 'Vancouver', 'V5K 0A1');
 
 INSERT INTO "User"
 (email, passwordHash, name, phone, houseNumber, street, city, postalCode)
-VALUES ('bob@example.com', '1234', 'Bob Smith', '604-555-0102',
+VALUES ('bob@example.com', 'scrypt:7858b9dd1438bc8e61ae626e646c6c8f:a57c69bdb6e4c7c6511d636e7e4f016a31f0ed35f4d5d630dac7127fee8461b978558f6fb35761ad73682e78131ded0bded56f2ddf11bf72bacfaa25d9e8eccb',
+        'Bob Smith', '604-555-0102',
         '456', 'University Boulevard', 'Vancouver', 'V6T 1Z4');
 
 INSERT INTO "User"
 (email, passwordHash, name, phone, houseNumber, street, city, postalCode)
-VALUES ('carol@example.com', '1234', 'Carol Lee', '604-555-0103',
+VALUES ('carol@example.com', 'scrypt:d915ea5a91c04512653aa14f46848111:adbe4b149be151134329f8d2a20b1c3cb34977d514d2f2548bf48d46fe5d3040538b4004cdbac7eddf28ff6062b2b57ef026f6841d8f8795b2e2ad8aaa50cf53',
+        'Carol Lee', '604-555-0103',
         '789', 'King George Boulevard', 'Surrey', 'V3T 0A1');
 
 INSERT INTO "User"
 (email, passwordHash, name, phone, houseNumber, street, city, postalCode)
-VALUES ('emma@example.com', '1234', 'Emma Wilson', '416-555-0105',
+VALUES ('emma@example.com', 'scrypt:61eb51b44b769b45ed468346750ba0f7:9b62a2bcfcc2fba2d81a7a15338757b041fdbc61cecd8832ade14f5928546b9f631f6e7783eaa7182e45ee4e179c5c42cb74f2def0f29350e94a9d5409ee1eaa',
+        'Emma Wilson', '416-555-0105',
         '202', 'King Street West', 'Toronto', 'M5V 2T6');
 
 INSERT INTO "User"
 (email, passwordHash, name, phone, houseNumber, street, city, postalCode)
-VALUES ('daniel@example.com', '1234', 'Daniel Wang', '403-555-0104',
+VALUES ('daniel@example.com', 'scrypt:361f5c6fb7e0e882dee74194371f38d1:72f47f917351b22bac38f33a89ae22b1e5a3c71285de42c68d7c8f8b2a99cfbded3f989821e85301bea4d1e76a2ae512d6c5bb5d68c973df0297a243549a3b83',
+        'Daniel Wang', '403-555-0104',
         '101', 'Centre Street', 'Calgary', 'T2P 1J9');
 
 INSERT INTO "User"
 (email, passwordHash, name, phone, houseNumber, street, city, postalCode)
-VALUES ('sarah@example.com', '1234', 'Sarah Johnson', '604-555-0201',
+VALUES ('sarah@example.com', 'scrypt:89715a36a0ee3ac39e8e711b603b7aa0:748d6ee10e702ffd8d71c04d009e61a19f6fdf064a498c6c76c4e11e7f75dd7268de39c54d2c7741e3babda5ac4e966a572c5e18f6907ca54d18a9661963dd8d',
+        'Sarah Johnson', '604-555-0201',
         '310', 'Main Street', 'Vancouver', 'V5K 0A1');
 
 INSERT INTO "User"
 (email, passwordHash, name, phone, houseNumber, street, city, postalCode)
-VALUES ('michael@example.com', '1234', 'Michael Brown', '604-555-0202',
+VALUES ('michael@example.com', 'scrypt:ced9ee75d6042d771f3f01651bc08b39:bbfd20201f19dbd887862a8c3489bbcbc5ca761a94aef43e29ad3916a00f01ad29030b8693f4ea9f3f6c8bc91c4e708d2764832ad69afac01d02f137f90ce8c7',
+        'Michael Brown', '604-555-0202',
         '420', 'University Boulevard', 'Vancouver', 'V6T 1Z4');
 
 INSERT INTO "User"
 (email, passwordHash, name, phone, houseNumber, street, city, postalCode)
-VALUES ('olivia@example.com', '1234', 'Olivia Davis', '604-555-0203',
+VALUES ('olivia@example.com', 'scrypt:92fd74245d85679c4893609d595f68e2:495ff8274989f716a098cb5f4ba2057e2ab859bc0dd4dba69e1caa36d898ad5b2e10f04a62402a090fc0001d7a4602764c46880b6a43f6664859053ba48f9b5c',
+        'Olivia Davis', '604-555-0203',
         '530', 'King George Boulevard', 'Surrey', 'V3T 0A1');
 
 INSERT INTO "User"
 (email, passwordHash, name, phone, houseNumber, street, city, postalCode)
-VALUES ('james@example.com', '1234', 'James Miller', '403-555-0204',
+VALUES ('james@example.com', 'scrypt:5818b467c17332d31a4f7b59ca7c432f:6564f8a89148e6d9fe07f2e91aab9dae43fbb09898a95cef02d55942820b1825df53d8fb6495c710d7e7919c09e4b8fb74e4f876d593165e96a626bc6d5ff2e6',
+        'James Miller', '403-555-0204',
         '640', 'Centre Street', 'Calgary', 'T2P 1J9');
 
 INSERT INTO "User"
 (email, passwordHash, name, phone, houseNumber, street, city, postalCode)
-VALUES ('sophia@example.com', '1234', 'Sophia Taylor', '416-555-0205',
+VALUES ('sophia@example.com', 'scrypt:ec27a023fa82d4072b6397c7bcd3f982:16da0caa1f67e8c984ac0e512ea2b388159f8448d673fe42ac37cd3f95ef7adf5bfbdb4d270dea75e86db187a91cd13728b01d307a5ee7303d8cb3d636795978',
+        'Sophia Taylor', '416-555-0205',
         '750', 'King Street West', 'Toronto', 'M5V 2T6');
 
 
@@ -550,7 +561,7 @@ VALUES (6, DATE '2026-08-10', 'Surrender', 'Adopted',
 INSERT INTO ShelteredPet
 (petId, intakeDate, intakeType, adoptionStatus, shelterName)
 VALUES (7, DATE '2026-08-15', 'Rescue', 'Pending',
-        'UBC Pet Rescue');
+        'Surrey Animal Rescue');
 
 INSERT INTO ShelteredPet
 (petId, intakeDate, intakeType, adoptionStatus, shelterName)
@@ -701,7 +712,7 @@ INSERT INTO Offers (shelterName, serviceName, price)
 VALUES ('Vancouver Animal Shelter', 'Pet Care Service', 75);
 
 INSERT INTO Offers (shelterName, serviceName, price)
-VALUES ('UBC Pet Rescue', 'Pet Adoption', 40);
+VALUES ('Surrey Animal Rescue', 'Shelter Visit', 0);
 
 INSERT INTO Offers (shelterName, serviceName, price)
 VALUES ('UBC Pet Rescue', 'Pet Care Service', 65);
@@ -751,8 +762,7 @@ INSERT INTO ServiceAppointment
  userEmail, shelterName, serviceName)
 VALUES (TIMESTAMP '2026-10-03 11:00:00',
         TIMESTAMP '2026-10-28 14:00:00', 'Scheduled',
-        'bob@example.com', 'UBC Pet Rescue', 'Pet Adoption');
-
+        'bob@example.com', 'Surrey Animal Rescue', 'Pet Adoption');
 INSERT INTO ServiceAppointment
 (bookingDateTime, serviceDateTime, status,
  userEmail, shelterName, serviceName)
