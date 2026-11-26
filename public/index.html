@@ -36,7 +36,7 @@
 
             <label for="shelterSpeciesFilter">Filter by Species (Having):</label>
             <select id="shelterSpeciesFilter">
-                <option value="">Any species</option>
+                <option value="">Select species...</option>
             </select>
 
             <label for="shelterMinCountInput">Min Pets of Species:</label>
@@ -54,6 +54,7 @@
             <br>
             <button type="button" id="applyShelterFilters">Search</button>
             <button type="button" id="resetShelterFilters">Reset Filters</button>
+            <p><small>Leave the species unselected to disable the species filter.</small></p>
 
             <h3>Shelter (<span id="shelterCountBadge">0 records</span>)</h3>
             <table id="sheltersTable" border="1">
@@ -101,6 +102,7 @@
             <button type="button" id="addPetFilterRow">+ Add Conditions</button>
             <button type="button" id="applyPetFilters">Search</button>
             <button type="button" id="resetPetFilters">Reset Filters</button>
+            <p><small>Incomplete filter conditions will be ignored.</small></p>
 
             <h3>Sheltered Pets (<span id="petCountBadge">0 records</span>)</h3>
             <p><small>Click a row for full pet &amp; shelter details</small></p>

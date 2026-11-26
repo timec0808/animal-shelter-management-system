@@ -36,6 +36,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
             renderSpeciesTable(result.data.species || []);
 
+            speciesSelect.innerHTML = '<option value="">Select species...</option>';
             result.data.species.forEach(item => {
                 const option = document.createElement('option');
                 option.value = item.species;
@@ -164,6 +165,11 @@ document.addEventListener('DOMContentLoaded', () => {
     // Initial load
     loadSpeciesOptions();
     fetchAndRenderShelters();
+    // Refresh species data when the Species tab is clicked
+    document.querySelector('[data-subview="species-subview"]')
+        .addEventListener('click', () => {
+            loadSpeciesOptions();
+        });
 
     const PET_COLUMN_LABELS = {
         petId: 'Pet ID',
@@ -252,7 +258,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const allowedOps = ATTRIBUTE_OPERATORS[attribute] || ['='];
         opSelect.innerHTML = allowedOps
-            .map(op => `<option value="${op}">${op}</option>`)
+            .map(op => `<option value="${op}">${attribute === 'name' ? 'Contains' : op}</option>`)
             .join('');
 
         let newValInput;
