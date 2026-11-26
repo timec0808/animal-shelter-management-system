@@ -279,130 +279,130 @@ VALUES ('Receptionist', 42000);
 
 
 -- 4. Pet
-INSERT INTO Pet (petId, name, species, sex, birthDate)
-VALUES (1, 'Tom', 'Cat', 'Male', DATE '2022-03-15');
+INSERT INTO Pet (name, species, sex, birthDate)
+VALUES ('Tom', 'Cat', 'Male', DATE '2022-03-15');
 
-INSERT INTO Pet (petId, name, species, sex, birthDate)
-VALUES (2, 'Jerry', 'Mouse', 'Male', DATE '2024-08-20');
+INSERT INTO Pet (name, species, sex, birthDate)
+VALUES ('Jerry', 'Mouse', 'Male', DATE '2024-08-20');
 
-INSERT INTO Pet (petId, name, species, sex, birthDate)
-VALUES (3, 'Spike', 'Dog', 'Male', DATE '2021-07-20');
+INSERT INTO Pet (name, species, sex, birthDate)
+VALUES ('Spike', 'Dog', 'Male', DATE '2021-07-20');
 
-INSERT INTO Pet (petId, name, species, sex, birthDate)
-VALUES (4, 'Cyno', 'Dog', 'Male', DATE '2024-08-20');
+INSERT INTO Pet (name, species, sex, birthDate)
+VALUES ('Cyno', 'Dog', 'Male', DATE '2024-08-20');
 
-INSERT INTO Pet (petId, name, species, sex, birthDate)
-VALUES (5, 'Coco', 'Rabbit', 'Female', DATE '2023-01-10');
+INSERT INTO Pet (name, species, sex, birthDate)
+VALUES ('Coco', 'Rabbit', 'Female', DATE '2023-01-10');
 
-INSERT INTO Pet (petId, name, species, sex, birthDate)
-VALUES (6, 'Tyke', 'Dog', 'Male', DATE '2023-05-12');
+INSERT INTO Pet (name, species, sex, birthDate)
+VALUES ('Tyke', 'Dog', 'Male', DATE '2023-05-12');
 
-INSERT INTO Pet (petId, name, species, sex, birthDate)
-VALUES (7, 'Tuffy', 'Mouse', 'Male', DATE '2024-02-18');
+INSERT INTO Pet (name, species, sex, birthDate)
+VALUES ('Tuffy', 'Mouse', 'Male', DATE '2024-02-18');
 
-INSERT INTO Pet (petId, name, species, sex, birthDate)
-VALUES (8, 'Luna', 'Cat', 'Female', DATE '2022-09-10');
+INSERT INTO Pet (name, species, sex, birthDate)
+VALUES ('Luna', 'Cat', 'Female', DATE '2022-09-10');
 
-INSERT INTO Pet (petId, name, species, sex, birthDate)
-VALUES (9, 'Kiwi', 'Parrot', 'Female', DATE '2021-06-25');
+INSERT INTO Pet (name, species, sex, birthDate)
+VALUES ('Kiwi', 'Parrot', 'Female', DATE '2021-06-25');
 
-INSERT INTO Pet (petId, name, species, sex, birthDate)
-VALUES (10, 'Rango', 'Lizard', 'Male', DATE '2020-11-03');
+INSERT INTO Pet (name, species, sex, birthDate)
+VALUES ('Rango', 'Lizard', 'Male', DATE '2020-11-03');
 
-INSERT INTO Pet (petId, name, species, sex, birthDate)
-VALUES (11, 'Tyke', 'Dog', 'Male', DATE '2023-05-12');
+INSERT INTO Pet (name, species, sex, birthDate)
+VALUES ('Tyke', 'Dog', 'Male', DATE '2023-05-12');
 
 -- Additional Pets
-INSERT INTO Pet (petId, name, species, sex, birthDate)
-VALUES (12, 'Buddy', 'Dog', 'Male', DATE '2023-04-12');
+INSERT INTO Pet (name, species, sex, birthDate)
+VALUES ('Buddy', 'Dog', 'Male', DATE '2023-04-12');
 
-INSERT INTO Pet (petId, name, species, sex, birthDate)
-VALUES (13, 'Bella', 'Dog', 'Female', DATE '2022-06-18');
+INSERT INTO Pet (name, species, sex, birthDate)
+VALUES ('Bella', 'Dog', 'Female', DATE '2022-06-18');
 
-INSERT INTO Pet (petId, name, species, sex, birthDate)
-VALUES (14, 'Max', 'Dog', 'Male', DATE '2021-09-03');
+INSERT INTO Pet (name, species, sex, birthDate)
+VALUES ('Max', 'Dog', 'Male', DATE '2021-09-03');
 
-INSERT INTO Pet (petId, name, species, sex, birthDate)
-VALUES (15, 'Daisy', 'Dog', 'Female', DATE '2024-01-22');
+INSERT INTO Pet (name, species, sex, birthDate)
+VALUES ('Daisy', 'Dog', 'Female', DATE '2024-01-22');
 
-INSERT INTO Pet (petId, name, species, sex, birthDate)
-VALUES (16, 'Rocky', 'Dog', 'Male', DATE '2020-11-14');
+INSERT INTO Pet (name, species, sex, birthDate)
+VALUES ('Rocky', 'Dog', 'Male', DATE '2020-11-14');
 
-INSERT INTO Pet (petId, name, species, sex, birthDate)
-VALUES (17, 'Charlie', 'Dog', 'Male', DATE '2023-07-08');
+INSERT INTO Pet (name, species, sex, birthDate)
+VALUES ('Charlie', 'Dog', 'Male', DATE '2023-07-08');
 
-INSERT INTO Pet (petId, name, species, sex, birthDate)
-VALUES (18, 'Milo', 'Dog', 'Male', DATE '2022-02-25');
+INSERT INTO Pet (name, species, sex, birthDate)
+VALUES ('Milo', 'Dog', 'Male', DATE '2022-02-25');
 
-INSERT INTO Pet (petId, name, species, sex, birthDate)
-VALUES (19, 'Ruby', 'Dog', 'Female', DATE '2024-05-10');
+INSERT INTO Pet (name, species, sex, birthDate)
+VALUES ('Ruby', 'Dog', 'Female', DATE '2024-05-10');
 
-INSERT INTO Pet (petId, name, species, sex, birthDate)
-VALUES (20, 'Oliver', 'Cat', 'Male', DATE '2022-08-16');
+INSERT INTO Pet (name, species, sex, birthDate)
+VALUES ('Oliver', 'Cat', 'Male', DATE '2022-08-16');
 
-INSERT INTO Pet (petId, name, species, sex, birthDate)
-VALUES (21, 'Nala', 'Cat', 'Female', DATE '2023-03-21');
+INSERT INTO Pet (name, species, sex, birthDate)
+VALUES ('Nala', 'Cat', 'Female', DATE '2023-03-21');
 
-INSERT INTO Pet (petId, name, species, sex, birthDate)
-VALUES (22, 'Simba', 'Cat', 'Male', DATE '2021-12-05');
+INSERT INTO Pet (name, species, sex, birthDate)
+VALUES ('Simba', 'Cat', 'Male', DATE '2021-12-05');
 
-INSERT INTO Pet (petId, name, species, sex, birthDate)
-VALUES (23, 'Mochi', 'Cat', 'Female', DATE '2024-04-14');
+INSERT INTO Pet (name, species, sex, birthDate)
+VALUES ('Mochi', 'Cat', 'Female', DATE '2024-04-14');
 
-INSERT INTO Pet (petId, name, species, sex, birthDate)
-VALUES (24, 'Leo', 'Cat', 'Male', DATE '2020-10-09');
+INSERT INTO Pet (name, species, sex, birthDate)
+VALUES ('Leo', 'Cat', 'Male', DATE '2020-10-09');
 
-INSERT INTO Pet (petId, name, species, sex, birthDate)
-VALUES (25, 'Lily', 'Cat', 'Female', DATE '2023-09-17');
+INSERT INTO Pet (name, species, sex, birthDate)
+VALUES ('Lily', 'Cat', 'Female', DATE '2023-09-17');
 
-INSERT INTO Pet (petId, name, species, sex, birthDate)
-VALUES (26, 'Oscar', 'Cat', 'Male', DATE '2022-11-30');
+INSERT INTO Pet (name, species, sex, birthDate)
+VALUES ('Oscar', 'Cat', 'Male', DATE '2022-11-30');
 
-INSERT INTO Pet (petId, name, species, sex, birthDate)
-VALUES (27, 'Snowball', 'Rabbit', 'Female', DATE '2024-02-11');
+INSERT INTO Pet (name, species, sex, birthDate)
+VALUES ('Snowball', 'Rabbit', 'Female', DATE '2024-02-11');
 
-INSERT INTO Pet (petId, name, species, sex, birthDate)
-VALUES (28, 'Thumper', 'Rabbit', 'Male', DATE '2023-06-07');
+INSERT INTO Pet (name, species, sex, birthDate)
+VALUES ('Thumper', 'Rabbit', 'Male', DATE '2023-06-07');
 
-INSERT INTO Pet (petId, name, species, sex, birthDate)
-VALUES (29, 'Peanut', 'Rabbit', 'Male', DATE '2025-01-19');
+INSERT INTO Pet (name, species, sex, birthDate)
+VALUES ('Peanut', 'Rabbit', 'Male', DATE '2025-01-19');
 
-INSERT INTO Pet (petId, name, species, sex, birthDate)
-VALUES (30, 'Sunny', 'Parrot', 'Female', DATE '2021-05-28');
+INSERT INTO Pet (name, species, sex, birthDate)
+VALUES ('Sunny', 'Parrot', 'Female', DATE '2021-05-28');
 
-INSERT INTO Pet (petId, name, species, sex, birthDate)
-VALUES (31, 'Rio', 'Parrot', 'Male', DATE '2022-07-13');
+INSERT INTO Pet (name, species, sex, birthDate)
+VALUES ('Rio', 'Parrot', 'Male', DATE '2022-07-13');
 
-INSERT INTO Pet (petId, name, species, sex, birthDate)
-VALUES (32, 'Echo', 'Parrot', 'Unknown', NULL);
+INSERT INTO Pet (name, species, sex, birthDate)
+VALUES ('Echo', 'Parrot', 'Unknown', NULL);
 
-INSERT INTO Pet (petId, name, species, sex, birthDate)
-VALUES (33, 'Gecko', 'Lizard', 'Male', DATE '2023-08-04');
+INSERT INTO Pet (name, species, sex, birthDate)
+VALUES ('Gecko', 'Lizard', 'Male', DATE '2023-08-04');
 
-INSERT INTO Pet (petId, name, species, sex, birthDate)
-VALUES (34, 'Spike Jr', 'Lizard', 'Female', DATE '2022-03-09');
+INSERT INTO Pet (name, species, sex, birthDate)
+VALUES ('Spike Jr', 'Lizard', 'Female', DATE '2022-03-09');
 
-INSERT INTO Pet (petId, name, species, sex, birthDate)
-VALUES (35, NULL, 'Mouse', 'Unknown', NULL);
+INSERT INTO Pet (name, species, sex, birthDate)
+VALUES (NULL, 'Mouse', 'Unknown', NULL);
 
-INSERT INTO Pet (petId, name, species, sex, birthDate)
-VALUES (36, 'Pip', 'Mouse', 'Female', DATE '2025-03-15');
+INSERT INTO Pet (name, species, sex, birthDate)
+VALUES ('Pip', 'Mouse', 'Female', DATE '2025-03-15');
 
 -- Additional Owned Pets
-INSERT INTO Pet (petId, name, species, sex, birthDate)
-VALUES (37, 'Cookie', 'Dog', 'Female', DATE '2023-12-10');
+INSERT INTO Pet (name, species, sex, birthDate)
+VALUES ('Cookie', 'Dog', 'Female', DATE '2023-12-10');
 
-INSERT INTO Pet (petId, name, species, sex, birthDate)
-VALUES (38, 'Mimi', 'Cat', 'Female', DATE '2024-06-05');
+INSERT INTO Pet (name, species, sex, birthDate)
+VALUES ('Mimi', 'Cat', 'Female', DATE '2024-06-05');
 
-INSERT INTO Pet (petId, name, species, sex, birthDate)
-VALUES (39, 'Biscuit', 'Rabbit', 'Male', DATE '2022-04-20');
+INSERT INTO Pet (name, species, sex, birthDate)
+VALUES ('Biscuit', 'Rabbit', 'Male', DATE '2022-04-20');
 
-INSERT INTO Pet (petId, name, species, sex, birthDate)
-VALUES (40, 'Lucky', 'Dog', 'Male', DATE '2021-01-17');
+INSERT INTO Pet (name, species, sex, birthDate)
+VALUES ('Lucky', 'Dog', 'Male', DATE '2021-01-17');
 
-INSERT INTO Pet (petId, name, species, sex, birthDate)
-VALUES (41, 'Chirpy', 'Parrot', 'Unknown', NULL);
+INSERT INTO Pet (name, species, sex, birthDate)
+VALUES ('Chirpy', 'Parrot', 'Unknown', NULL);
 
 
 -- 5. User
@@ -740,196 +740,193 @@ VALUES ('Toronto Animal Care', 'Lost Pet Reclaim', 25);
 -- 12. ServiceAppointment
 -- Adoption appointments
 INSERT INTO ServiceAppointment
-(appointmentNumber, bookingDateTime, serviceDateTime, status,
+(bookingDateTime, serviceDateTime, status,
  userEmail, shelterName, serviceName)
-VALUES (101, TIMESTAMP '2026-10-01 09:00:00',
+VALUES (TIMESTAMP '2026-10-01 09:00:00',
         TIMESTAMP '2026-10-05 10:00:00', 'Completed',
         'alice@example.com', 'Vancouver Animal Shelter', 'Pet Adoption');
 
 INSERT INTO ServiceAppointment
-(appointmentNumber, bookingDateTime, serviceDateTime, status,
+(bookingDateTime, serviceDateTime, status,
  userEmail, shelterName, serviceName)
-VALUES (102, TIMESTAMP '2026-10-03 11:00:00',
+VALUES (TIMESTAMP '2026-10-03 11:00:00',
         TIMESTAMP '2026-10-28 14:00:00', 'Scheduled',
         'bob@example.com', 'UBC Pet Rescue', 'Pet Adoption');
 
 INSERT INTO ServiceAppointment
-(appointmentNumber, bookingDateTime, serviceDateTime, status,
+(bookingDateTime, serviceDateTime, status,
  userEmail, shelterName, serviceName)
-VALUES (103, TIMESTAMP '2026-10-05 13:00:00',
+VALUES (TIMESTAMP '2026-10-05 13:00:00',
         TIMESTAMP '2026-10-12 11:00:00', 'Completed',
         'carol@example.com', 'Surrey Animal Rescue', 'Pet Adoption');
 
 INSERT INTO ServiceAppointment
-(appointmentNumber, bookingDateTime, serviceDateTime, status,
+(bookingDateTime, serviceDateTime, status,
  userEmail, shelterName, serviceName)
-VALUES (104, TIMESTAMP '2026-10-08 10:00:00',
+VALUES (TIMESTAMP '2026-10-08 10:00:00',
         TIMESTAMP '2026-10-15 15:00:00', 'Cancelled',
         'emma@example.com', 'Calgary Pet Haven', 'Pet Adoption');
 
 INSERT INTO ServiceAppointment
-(appointmentNumber, bookingDateTime, serviceDateTime, status,
+(bookingDateTime, serviceDateTime, status,
  userEmail, shelterName, serviceName)
-VALUES (105, TIMESTAMP '2026-10-10 14:00:00',
+VALUES (TIMESTAMP '2026-10-10 14:00:00',
         TIMESTAMP '2026-10-30 09:00:00', 'Scheduled',
         'daniel@example.com', 'Toronto Animal Care', 'Pet Adoption');
 
 -- Pet care appointments
 INSERT INTO ServiceAppointment
-(appointmentNumber, bookingDateTime, serviceDateTime, status,
+(bookingDateTime, serviceDateTime, status,
  userEmail, shelterName, serviceName)
-VALUES (106, TIMESTAMP '2026-10-02 08:30:00',
+VALUES (TIMESTAMP '2026-10-02 08:30:00',
         TIMESTAMP '2026-10-06 10:00:00', 'Completed',
         'alice@example.com', 'Vancouver Animal Shelter', 'Pet Care Service');
 
 INSERT INTO ServiceAppointment
-(appointmentNumber, bookingDateTime, serviceDateTime, status,
+(bookingDateTime, serviceDateTime, status,
  userEmail, shelterName, serviceName)
-VALUES (107, TIMESTAMP '2026-10-04 09:30:00',
+VALUES (TIMESTAMP '2026-10-04 09:30:00',
         TIMESTAMP '2026-10-29 11:00:00', 'Scheduled',
         'bob@example.com', 'UBC Pet Rescue', 'Pet Care Service');
 
 INSERT INTO ServiceAppointment
-(appointmentNumber, bookingDateTime, serviceDateTime, status,
+(bookingDateTime, serviceDateTime, status,
  userEmail, shelterName, serviceName)
-VALUES (108, TIMESTAMP '2026-10-06 12:00:00',
+VALUES (TIMESTAMP '2026-10-06 12:00:00',
         TIMESTAMP '2026-10-14 13:00:00', 'Completed',
         'carol@example.com', 'Surrey Animal Rescue', 'Pet Care Service');
 
 INSERT INTO ServiceAppointment
-(appointmentNumber, bookingDateTime, serviceDateTime, status,
+(bookingDateTime, serviceDateTime, status,
  userEmail, shelterName, serviceName)
-VALUES (109, TIMESTAMP '2026-10-09 10:30:00',
+VALUES (TIMESTAMP '2026-10-09 10:30:00',
         TIMESTAMP '2026-10-31 14:00:00', 'Scheduled',
         'emma@example.com', 'Calgary Pet Haven', 'Pet Care Service');
 
 INSERT INTO ServiceAppointment
-(appointmentNumber, bookingDateTime, serviceDateTime, status,
+(bookingDateTime, serviceDateTime, status,
  userEmail, shelterName, serviceName)
-VALUES (110, TIMESTAMP '2026-10-11 15:00:00',
+VALUES (TIMESTAMP '2026-10-11 15:00:00',
         TIMESTAMP '2026-11-02 10:00:00', 'Scheduled',
         'daniel@example.com', 'Toronto Animal Care', 'Pet Care Service');
 
 
 -- 13. AdoptionApplication
 INSERT INTO AdoptionApplication
-(applicationNumber, applicationDate, decisionDate, applicationStatus, petId)
-VALUES (201, DATE '2026-10-01', DATE '2026-10-04', 'Approved', 6);
+(applicationDate, decisionDate, applicationStatus, petId)
+VALUES (DATE '2026-10-01', DATE '2026-10-04', 'Approved', 6);
 
 INSERT INTO AdoptionApplication
-(applicationNumber, applicationDate, decisionDate, applicationStatus, petId)
-VALUES (202, DATE '2026-10-03', NULL, 'Pending', 7);
+(applicationDate, decisionDate, applicationStatus, petId)
+VALUES (DATE '2026-10-03', NULL, 'Pending', 7);
 
 INSERT INTO AdoptionApplication
-(applicationNumber, applicationDate, decisionDate, applicationStatus, petId)
-VALUES (203, DATE '2026-10-05', DATE '2026-10-11', 'Rejected', 8);
+(applicationDate, decisionDate, applicationStatus, petId)
+VALUES (DATE '2026-10-05', DATE '2026-10-11', 'Rejected', 8);
 
 INSERT INTO AdoptionApplication
-(applicationNumber, applicationDate, decisionDate, applicationStatus, petId)
-VALUES (204, DATE '2026-10-08', DATE '2026-10-10', 'Withdrawn', 9);
+(applicationDate, decisionDate, applicationStatus, petId)
+VALUES (DATE '2026-10-08', DATE '2026-10-10', 'Withdrawn', 9);
 
 INSERT INTO AdoptionApplication
-(applicationNumber, applicationDate, decisionDate, applicationStatus, petId)
-VALUES (205, DATE '2026-10-10', NULL, 'Pending', 10);
+(applicationDate, decisionDate, applicationStatus, petId)
+VALUES (DATE '2026-10-10', NULL, 'Pending', 10);
 
 
 -- 14. AdoptionAppointment
 INSERT INTO AdoptionAppointment
 (appointmentNumber, homeVisitDate, applicationNumber)
-VALUES (101, DATE '2026-10-03', 201);
+VALUES (1, DATE '2026-10-03', 1);
 
 INSERT INTO AdoptionAppointment
 (appointmentNumber, homeVisitDate, applicationNumber)
-VALUES (102, DATE '2026-10-29', 202);
+VALUES (2, DATE '2026-10-29', 2);
 
 INSERT INTO AdoptionAppointment
 (appointmentNumber, homeVisitDate, applicationNumber)
-VALUES (103, DATE '2026-10-10', 203);
+VALUES (3, DATE '2026-10-10', 3);
 
 INSERT INTO AdoptionAppointment
 (appointmentNumber, homeVisitDate, applicationNumber)
-VALUES (104, NULL, 204);
+VALUES (4, NULL, 4);
 
 INSERT INTO AdoptionAppointment
 (appointmentNumber, homeVisitDate, applicationNumber)
-VALUES (105, DATE '2026-11-01', 205);
+VALUES (5, DATE '2026-11-01', 5);
 
 
 -- 15. PetCareAppointment
 INSERT INTO PetCareAppointment
 (appointmentNumber, petHealthNotes, petId)
-VALUES (106, 'Routine vaccination for Tom.', 1);
+VALUES (6, 'Routine vaccination for Tom.', 1);
 
 INSERT INTO PetCareAppointment
 (appointmentNumber, petHealthNotes, petId)
-VALUES (107, 'General health assessment for Jerry.', 2);
+VALUES (7, 'General health assessment for Jerry.', 2);
 
 INSERT INTO PetCareAppointment
 (appointmentNumber, petHealthNotes, petId)
-VALUES (108, 'Microchip registration for Spike.', 3);
+VALUES (8, 'Microchip registration for Spike.', 3);
 
 INSERT INTO PetCareAppointment
 (appointmentNumber, petHealthNotes, petId)
-VALUES (109, 'Vaccination and wellness check for Cyno.', 4);
+VALUES (9, 'Vaccination and wellness check for Cyno.', 4);
 
 INSERT INTO PetCareAppointment
 (appointmentNumber, petHealthNotes, petId)
-VALUES (110, 'Routine health examination for Coco.', 5);
+VALUES (10, 'Routine health examination for Coco.', 5);
 
 
 -- 16. Event
 INSERT INTO Event
-(eventId, title, eventDate, type, description, shelterName)
-VALUES (301, 'Paws for a Cause', DATE '2026-11-05',
+(title, eventDate, type, description, shelterName)
+VALUES ('Paws for a Cause', DATE '2026-11-05',
         'Fundraising', 'Community fundraiser for shelter animals.',
         'Vancouver Animal Shelter');
 
 INSERT INTO Event
-(eventId, title, eventDate, type, description, shelterName)
-VALUES (302, 'New Volunteer Welcome', DATE '2026-11-08',
+(title, eventDate, type, description, shelterName)
+VALUES ('New Volunteer Welcome', DATE '2026-11-08',
         'Volunteer orientation', 'Introduction and training for new volunteers.',
         'UBC Pet Rescue');
 
 INSERT INTO Event
-(eventId, title, eventDate, type, description, shelterName)
-VALUES (303, 'Community Pet Health Day', DATE '2026-11-12',
+(title, eventDate, type, description, shelterName)
+VALUES ('Community Pet Health Day', DATE '2026-11-12',
         'Clinic', 'Basic pet health checks and vaccination information.',
         'Surrey Animal Rescue');
 
 INSERT INTO Event
-(eventId, title, eventDate, type, description, shelterName)
-VALUES (304, 'Responsible Pet Ownership', DATE '2026-11-15',
+(title, eventDate, type, description, shelterName)
+VALUES ('Responsible Pet Ownership', DATE '2026-11-15',
         'Educational workshop', 'Workshop on pet care and responsible ownership.',
         'Calgary Pet Haven');
 
 INSERT INTO Event
-(eventId, title, eventDate, type, description, shelterName)
-VALUES (305, 'Winter Shelter Fundraiser', DATE '2026-12-01',
+(title, eventDate, type, description, shelterName)
+VALUES ('Winter Shelter Fundraiser', DATE '2026-12-01',
         'Fundraising', 'Fundraising event to support winter shelter operations.',
         'Toronto Animal Care');
 
 
 -- 17. ParticipatesIn
 INSERT INTO ParticipatesIn (userEmail, eventId, role)
-VALUES ('alice@example.com', 301, 'Attendee');
+VALUES ('alice@example.com', 1, 'Attendee');
 
 INSERT INTO ParticipatesIn (userEmail, eventId, role)
-VALUES ('bob@example.com', 301, 'Volunteer');
+VALUES ('bob@example.com', 1, 'Volunteer');
 
 INSERT INTO ParticipatesIn (userEmail, eventId, role)
-VALUES ('carol@example.com', 302, 'Participant');
+VALUES ('carol@example.com', 2, 'Participant');
 
 INSERT INTO ParticipatesIn (userEmail, eventId, role)
-VALUES ('emma@example.com', 303, 'Attendee');
+VALUES ('emma@example.com', 3, 'Attendee');
 
 INSERT INTO ParticipatesIn (userEmail, eventId, role)
-VALUES ('daniel@example.com', 304, 'Participant');
+VALUES ('daniel@example.com', 4, 'Participant');
 
 INSERT INTO ParticipatesIn (userEmail, eventId, role)
-VALUES ('alice@example.com', 305, 'Donor');
+VALUES ('alice@example.com', 5, 'Donor');
 
 INSERT INTO ParticipatesIn (userEmail, eventId, role)
-VALUES ('bob@example.com', 305, 'Attendee');
-
--- Start generated pet IDs above the IDs assigned to sample pets.
-ALTER TABLE Pet MODIFY (petId GENERATED BY DEFAULT ON NULL AS IDENTITY (START WITH LIMIT VALUE));
+VALUES ('bob@example.com', 5, 'Attendee');
