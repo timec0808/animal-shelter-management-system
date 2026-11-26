@@ -625,6 +625,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const loginPasswordInput = document.getElementById('login-password');
     const loginBtn = document.getElementById('login-btn');
     const loginError = document.getElementById('login-error');
+    const logoutBtn = document.getElementById('logout-btn');
 
     // Register inputs
     const regEmailInput = document.getElementById('reg-email');
@@ -656,6 +657,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const newPetNameInput = document.getElementById('new-pet-name');
     const newPetSpeciesInput = document.getElementById('new-pet-species');
     const newPetSexSelect = document.getElementById('new-pet-sex');
+    const newPetBirthDateInput = document.getElementById('new-pet-birthDate');
+    const newPetLicenseIdInput = document.getElementById('new-pet-licenseId');
     const addPetBtn = document.getElementById('add-pet-btn');
 
     function populateProfileForm(user) {
@@ -704,6 +707,31 @@ document.addEventListener('DOMContentLoaded', () => {
             console.error('Login error:', err);
             loginError.textContent = 'Network error during login.';
         }
+    });
+
+    // Log Out
+    logoutBtn.addEventListener('click', () => {
+        authCredentials = null;
+
+        // Clear inputs and user information
+        authSection.querySelectorAll('input').forEach(input => {
+            input.value = '';
+        });
+
+        profileSection.querySelectorAll('input').forEach(input => {
+            input.value = '';
+        });
+
+        displayEmailSpan.textContent = '';
+        petsListContainer.innerHTML = '';
+        profileMsg.textContent = '';
+        loginError.textContent = '';
+        regError.textContent = '';
+        newPetSexSelect.value = 'Male';
+
+        // Return to login view
+        profileSection.style.display = 'none';
+        authSection.style.display = 'block';
     });
 
     // Register
@@ -845,8 +873,14 @@ document.addEventListener('DOMContentLoaded', () => {
             tr.innerHTML = `
                 <td>${escapeHtml(pet.petId)}</td>
                 <td><input type="text" class="owned-pet-name" value="${pet.name ? escapeHtml(pet.name) : ''}" placeholder="Optional"></td>
-                <td>${escapeHtml(pet.species)}</td>
-                <td>${escapeHtml(pet.sex)}</td>
+                <td><input type="text" class="owned-pet-species" value="${escapeHtml(pet.species)}"></td>
+                <td>
+                    <select class="owned-pet-sex">
+                        <option value="Male" ${pet.sex === 'Male' ? 'selected' : ''}>Male</option>
+                        <option value="Female" ${pet.sex === 'Female' ? 'selected' : ''}>Female</option>
+                        <option value="Unknown" ${pet.sex === 'Unknown' ? 'selected' : ''}>Unknown</option>
+                    </select>
+                </td>
                 <td><input type="date" class="owned-pet-birthDate" value="${pet.birthDate || ''}"></td>
                 <td><input type="text" class="owned-pet-licenseId" value="${pet.licenseId ? escapeHtml(pet.licenseId) : ''}" placeholder="Optional"></td>
                 <td>
@@ -858,6 +892,8 @@ document.addEventListener('DOMContentLoaded', () => {
             // PUT /api/users/pets/:petId
             tr.querySelector('.update-owned-pet-btn').addEventListener('click', async () => {
                 const nameVal = tr.querySelector('.owned-pet-name').value.trim();
+                const speciesVal = tr.querySelector('.owned-pet-species').value.trim();
+                const sexVal = tr.querySelector('.owned-pet-sex').value;
                 const birthDateVal = tr.querySelector('.owned-pet-birthDate').value;
                 const licenseIdVal = tr.querySelector('.owned-pet-licenseId').value.trim();
 
@@ -865,6 +901,8 @@ document.addEventListener('DOMContentLoaded', () => {
                     email: authCredentials.email,
                     password: authCredentials.password,
                     name: nameVal === '' ? null : nameVal,
+                    species: speciesVal,
+                    sex: sexVal,
                     birthDate: birthDateVal === '' ? null : birthDateVal,
                     licenseId: licenseIdVal === '' ? null : licenseIdVal
                 };
@@ -881,6 +919,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         alert(result.msg || 'Failed to update pet.');
                         return;
                     }
+                    alert(result.msg || 'Pet updated successfully.');
                     fetchAndRenderOwnedPets();
                 } catch (err) {
                     console.error('Error updating owned pet:', err);
@@ -907,6 +946,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         alert(result.msg || 'Failed to delete pet.');
                         return;
                     }
+                    alert(result.msg || 'Pet deleted successfully.');
                     fetchAndRenderOwnedPets();
                 } catch (err) {
                     console.error('Error deleting owned pet:', err);
@@ -927,6 +967,8 @@ document.addEventListener('DOMContentLoaded', () => {
         const nameVal = newPetNameInput.value.trim();
         const speciesVal = newPetSpeciesInput.value.trim();
         const sexVal = newPetSexSelect.value;
+        const birthDateVal = newPetBirthDateInput.value;
+        const licenseIdVal = newPetLicenseIdInput.value.trim();
 
         if (!speciesVal) {
             alert('Species is required.');
@@ -945,6 +987,14 @@ document.addEventListener('DOMContentLoaded', () => {
             payload.name = nameVal;
         }
 
+        if (birthDateVal !== '') {
+            payload.birthDate = birthDateVal;
+        }
+
+        if (licenseIdVal !== '') {
+            payload.licenseId = licenseIdVal;
+        }
+
         try {
             const res = await fetch(USER_API.pets, {
                 method: 'POST',
@@ -961,6 +1011,9 @@ document.addEventListener('DOMContentLoaded', () => {
             newPetNameInput.value = '';
             newPetSpeciesInput.value = '';
             newPetSexSelect.value = 'Male';
+            newPetBirthDateInput.value = '';
+            newPetLicenseIdInput.value = '';
+            alert(result.msg || 'Pet added successfully.');
             fetchAndRenderOwnedPets();
         } catch (err) {
             console.error('Error adding owned pet:', err);
