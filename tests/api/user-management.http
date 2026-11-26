@@ -1,0 +1,581 @@
+### Note: requires database reset after execution
+
+### API 2.1: GET /api/users/profile
+
+### Test1: Valid credentials, user with owned pets (200)
+GET http://localhost:49188/api/users/profile?email=alice@example.com&password=1234
+
+> {% client.test("Test1", () => client.assert(response.status === 200)); %}
+
+
+### Test2: Valid credentials, user without owned pets (200)
+GET http://localhost:49188/api/users/profile?email=sarah@example.com&password=1234
+
+> {% client.test("Test2", () => client.assert(response.status === 200)); %}
+
+
+### Test3: Incorrect password (401)
+GET http://localhost:49188/api/users/profile?email=alice@example.com&password=wrong
+
+> {% client.test("Test3", () => client.assert(response.status === 401)); %}
+
+
+### Test4: Non-existent user (401)
+GET http://localhost:49188/api/users/profile?email=nonexistent@example.com&password=1234
+
+> {% client.test("Test4", () => client.assert(response.status === 401)); %}
+
+
+### Test5: Missing email (400)
+GET http://localhost:49188/api/users/profile?password=1234
+
+> {% client.test("Test5", () => client.assert(response.status === 400)); %}
+
+
+### Test6: Invalid email format (400)
+GET http://localhost:49188/api/users/profile?email=invalid&password=1234
+
+> {% client.test("Test6", () => client.assert(response.status === 400)); %}
+
+
+### Test7: Unsupported parameter (400)
+GET http://localhost:49188/api/users/profile?email=alice@example.com&password=1234&name=Alice
+
+> {% client.test("Test7", () => client.assert(response.status === 400)); %}
+
+
+### API 2.2: POST /api/users/register
+
+### Test1: Register a new user (201)
+POST http://localhost:49188/api/users/register
+Content-Type: application/json
+
+{
+  "email": "api-test@example.com",
+  "password": "1234",
+  "name": "API Test",
+  "phone": "604-555-9999",
+  "houseNumber": "123",
+  "street": "Main Street",
+  "city": "Vancouver",
+  "postalCode": "V5K 0A1",
+  "province": "BC"
+}
+
+> {% client.test("Test1", () => client.assert(response.status === 201)); %}
+
+
+### Test2: Duplicate email (409)
+POST http://localhost:49188/api/users/register
+Content-Type: application/json
+
+{
+  "email": "alice@example.com",
+  "password": "1234",
+  "name": "API Test",
+  "phone": "604-555-9999",
+  "houseNumber": "123",
+  "street": "Main Street",
+  "city": "Vancouver",
+  "postalCode": "V5K 0A1",
+  "province": "BC"
+}
+
+> {% client.test("Test2", () => client.assert(response.status === 409)); %}
+
+
+### Test3: Missing required fields (400)
+POST http://localhost:49188/api/users/register
+Content-Type: application/json
+
+{
+  "email": "api-test@example.com",
+  "password": "1234"
+}
+
+> {% client.test("Test3", () => client.assert(response.status === 400)); %}
+
+
+### Test4: Invalid email format (400)
+POST http://localhost:49188/api/users/register
+Content-Type: application/json
+
+{
+  "email": "invalid",
+  "password": "1234",
+  "name": "API Test",
+  "phone": "604-555-9999",
+  "houseNumber": "123",
+  "street": "Main Street",
+  "city": "Vancouver",
+  "postalCode": "V5K 0A1",
+  "province": "BC"
+}
+
+> {% client.test("Test4", () => client.assert(response.status === 400)); %}
+
+
+### Test5: Postal code and province mismatch (400)
+POST http://localhost:49188/api/users/register
+Content-Type: application/json
+
+{
+  "email": "api-test-invalid@example.com",
+  "password": "1234",
+  "name": "API Test",
+  "phone": "604-555-9999",
+  "houseNumber": "123",
+  "street": "Main Street",
+  "city": "Vancouver",
+  "postalCode": "V5K 0A1",
+  "province": "ON"
+}
+
+> {% client.test("Test5", () => client.assert(response.status === 400)); %}
+
+### Test6: Register with a new postal code (201)
+POST http://localhost:49188/api/users/register
+Content-Type: application/json
+
+{
+  "email": "postal-test@example.com",
+  "password": "1234",
+  "name": "Postal Test",
+  "phone": "604-555-9999",
+  "houseNumber": "123",
+  "street": "Main Street",
+  "city": "Vancouver",
+  "postalCode": "V6B 1A1",
+  "province": "BC"
+}
+
+> {% client.test("Test6", () => client.assert(response.status === 201)); %}
+
+### API 2.3: PUT /api/users/profile
+
+### Test1: Update personal information (200)
+PUT http://localhost:49188/api/users/profile
+Content-Type: application/json
+
+{
+  "email": "alice@example.com",
+  "password": "1234",
+  "name": "Updated API Test",
+  "phone": "604-555-8888",
+  "postalCode": "V6T 1Z4",
+  "province": "BC"
+}
+
+> {% client.test("Test1", () => client.assert(response.status === 200)); %}
+
+
+### Test2: Update password (200)
+PUT http://localhost:49188/api/users/profile
+Content-Type: application/json
+
+{
+  "email": "daniel@example.com",
+  "password": "1234",
+  "newPassword": "5678"
+}
+
+> {% client.test("Test2", () => client.assert(response.status === 200)); %}
+
+
+### Test3: Use old password (401)
+PUT http://localhost:49188/api/users/profile
+Content-Type: application/json
+
+{
+  "email": "daniel@example.com",
+  "password": "1234",
+  "name": "Invalid Update"
+}
+
+> {% client.test("Test3", () => client.assert(response.status === 401)); %}
+
+
+### Test4: No fields to update (400)
+PUT http://localhost:49188/api/users/profile
+Content-Type: application/json
+
+{
+  "email": "alice@example.com",
+  "password": "1234"
+}
+
+> {% client.test("Test4", () => client.assert(response.status === 400)); %}
+
+
+### Test5: Postal code and province mismatch (400)
+PUT http://localhost:49188/api/users/profile
+Content-Type: application/json
+
+{
+  "email": "alice@example.com",
+  "password": "1234",
+  "postalCode": "V5K 0A1",
+  "province": "ON"
+}
+
+> {% client.test("Test5", () => client.assert(response.status === 400)); %}
+
+### Test6: Update to a new postal code (200)
+PUT http://localhost:49188/api/users/profile
+Content-Type: application/json
+
+{
+  "email": "alice@example.com",
+  "password": "1234",
+  "postalCode": "V6B 2A2",
+  "province": "BC"
+}
+
+> {% client.test("Test6", () => client.assert(response.status === 200)); %}
+
+
+### Test7: Update postal code without province (200)
+PUT http://localhost:49188/api/users/profile
+Content-Type: application/json
+
+{
+  "email": "alice@example.com",
+  "password": "1234",
+  "postalCode": "V6B 3A3"
+}
+
+> {% client.test("Test7", () => client.assert(response.status === 200)); %}
+
+
+### Test8: Update province without postal code (400)
+PUT http://localhost:49188/api/users/profile
+Content-Type: application/json
+
+{
+  "email": "alice@example.com",
+  "password": "1234",
+  "province": "ON"
+}
+
+> {% client.test("Test8", () => client.assert(response.status === 400)); %}
+
+
+### Test9: Update profile using new password (200)
+PUT http://localhost:49188/api/users/profile
+Content-Type: application/json
+
+{
+  "email": "daniel@example.com",
+  "password": "5678",
+  "name": "Updated Daniel"
+}
+
+> {% client.test("Test9", () => client.assert(response.status === 200)); %}
+
+### API 2.4: GET /api/users/pets
+
+### Test1: Valid credentials, user with owned pets (200)
+GET http://localhost:49188/api/users/pets?email=alice@example.com&password=1234
+
+> {% client.test("Test1", () => client.assert(response.status === 200)); %}
+
+
+### Test2: Valid credentials, user without owned pets (200)
+GET http://localhost:49188/api/users/pets?email=sarah@example.com&password=1234
+
+> {% client.test("Test2", () => client.assert(response.status === 200)); %}
+
+
+### Test3: Incorrect password (401)
+GET http://localhost:49188/api/users/pets?email=alice@example.com&password=wrong
+
+> {% client.test("Test3", () => client.assert(response.status === 401)); %}
+
+
+### Test4: Missing password (400)
+GET http://localhost:49188/api/users/pets?email=alice@example.com
+
+> {% client.test("Test4", () => client.assert(response.status === 400)); %}
+
+
+### Test5: Empty password (400)
+GET http://localhost:49188/api/users/pets?email=alice@example.com&password=
+
+> {% client.test("Test5", () => client.assert(response.status === 400)); %}
+
+
+### API 2.5: POST /api/users/pets
+
+### Test1: Add pet with all fields (201)
+POST http://localhost:49188/api/users/pets
+Content-Type: application/json
+
+{
+  "email": "alice@example.com",
+  "password": "1234",
+  "name": "Test Pet A",
+  "species": "Dog",
+  "sex": "Male",
+  "birthDate": "2024-01-01",
+  "licenseId": "API-TEST-001"
+}
+
+> {% client.test("Test1", () => client.assert(response.status === 201)); %}
+
+
+### Test2: Add pet with required fields only (201)
+POST http://localhost:49188/api/users/pets
+Content-Type: application/json
+
+{
+  "email": "alice@example.com",
+  "password": "1234",
+  "species": "Cat",
+  "sex": "Unknown"
+}
+
+> {% client.test("Test2", () => client.assert(response.status === 201)); %}
+
+
+### Test3: Duplicate license ID (409)
+POST http://localhost:49188/api/users/pets
+Content-Type: application/json
+
+{
+  "email": "alice@example.com",
+  "password": "1234",
+  "species": "Dog",
+  "sex": "Male",
+  "licenseId": "LIC-001"
+}
+
+> {% client.test("Test3", () => client.assert(response.status === 409)); %}
+
+
+### Test4: Invalid species (400)
+POST http://localhost:49188/api/users/pets
+Content-Type: application/json
+
+{
+  "email": "alice@example.com",
+  "password": "1234",
+  "species": "InvalidSpecies",
+  "sex": "Male"
+}
+
+> {% client.test("Test4", () => client.assert(response.status === 400)); %}
+
+
+### Test5: Invalid sex (400)
+POST http://localhost:49188/api/users/pets
+Content-Type: application/json
+
+{
+  "email": "alice@example.com",
+  "password": "1234",
+  "species": "Dog",
+  "sex": "Invalid"
+}
+
+> {% client.test("Test5", () => client.assert(response.status === 400)); %}
+
+
+### Test6: Add pet with explicit null optional fields (201)
+POST http://localhost:49188/api/users/pets
+Content-Type: application/json
+
+{
+  "email": "alice@example.com",
+  "password": "1234",
+  "name": null,
+  "species": "Dog",
+  "sex": "Unknown",
+  "birthDate": null,
+  "licenseId": null
+}
+
+> {% client.test("Test6", () => client.assert(response.status === 201)); %}
+
+
+### Test7: Invalid birth date (400)
+POST http://localhost:49188/api/users/pets
+Content-Type: application/json
+
+{
+  "email": "alice@example.com",
+  "password": "1234",
+  "species": "Dog",
+  "sex": "Male",
+  "birthDate": "2024-02-30"
+}
+
+> {% client.test("Test7", () => client.assert(response.status === 400)); %}
+
+
+### API 2.6: PUT /api/users/pets/:petId
+
+### Test1: Update pet information (200)
+PUT http://localhost:49188/api/users/pets/11
+Content-Type: application/json
+
+{
+  "email": "alice@example.com",
+  "password": "1234",
+  "name": "Updated Pet A",
+  "species": "Rabbit",
+  "sex": "Female"
+}
+
+> {% client.test("Test1", () => client.assert(response.status === 200)); %}
+
+
+### Test2: Duplicate license ID (409)
+PUT http://localhost:49188/api/users/pets/37
+Content-Type: application/json
+
+{
+  "email": "alice@example.com",
+  "password": "1234",
+  "licenseId": "LIC-001"
+}
+
+> {% client.test("Test2", () => client.assert(response.status === 409)); %}
+
+
+### Test3: Set optional fields to null (200)
+PUT http://localhost:49188/api/users/pets/11
+Content-Type: application/json
+
+{
+  "email": "alice@example.com",
+  "password": "1234",
+  "name": null,
+  "birthDate": null,
+  "licenseId": null
+}
+
+> {% client.test("Test3", () => client.assert(response.status === 200)); %}
+
+
+### Test4: Update another user's pet (404)
+PUT http://localhost:49188/api/users/pets/11
+Content-Type: application/json
+
+{
+  "email": "bob@example.com",
+  "password": "1234",
+  "name": "Unauthorized Update"
+}
+
+> {% client.test("Test4", () => client.assert(response.status === 404)); %}
+
+
+### Test5: Invalid pet ID (400)
+PUT http://localhost:49188/api/users/pets/0
+Content-Type: application/json
+
+{
+  "email": "alice@example.com",
+  "password": "1234",
+  "name": "Invalid Update"
+}
+
+> {% client.test("Test5", () => client.assert(response.status === 400)); %}
+
+
+### Test6: Update pet with invalid species (400)
+PUT http://localhost:49188/api/users/pets/11
+Content-Type: application/json
+
+{
+  "email": "alice@example.com",
+  "password": "1234",
+  "species": "InvalidSpecies"
+}
+
+> {% client.test("Test6", () => client.assert(response.status === 400)); %}
+
+
+### Test7: No fields to update (400)
+PUT http://localhost:49188/api/users/pets/11
+Content-Type: application/json
+
+{
+  "email": "alice@example.com",
+  "password": "1234"
+}
+
+> {% client.test("Test7", () => client.assert(response.status === 400)); %}
+
+### API 2.7: DELETE /api/users/pets/:petId
+
+### Test1: Incorrect password (401)
+DELETE http://localhost:49188/api/users/pets/38
+Content-Type: application/json
+
+{
+  "email": "bob@example.com",
+  "password": "wrong"
+}
+
+> {% client.test("Test1", () => client.assert(response.status === 401)); %}
+
+
+### Test2: Delete another user's pet (404)
+DELETE http://localhost:49188/api/users/pets/38
+Content-Type: application/json
+
+{
+  "email": "alice@example.com",
+  "password": "1234"
+}
+
+> {% client.test("Test2", () => client.assert(response.status === 404)); %}
+
+
+### Test3: Delete Pet A (200)
+DELETE http://localhost:49188/api/users/pets/38
+Content-Type: application/json
+
+{
+  "email": "bob@example.com",
+  "password": "1234"
+}
+
+> {% client.test("Test3", () => client.assert(response.status === 200)); %}
+
+
+### Test4: Delete an already deleted pet (404)
+DELETE http://localhost:49188/api/users/pets/38
+Content-Type: application/json
+
+{
+  "email": "bob@example.com",
+  "password": "1234"
+}
+
+> {% client.test("Test4", () => client.assert(response.status === 404)); %}
+
+
+### Test5: Delete Pet B (200)
+DELETE http://localhost:49188/api/users/pets/39
+Content-Type: application/json
+
+{
+  "email": "carol@example.com",
+  "password": "1234"
+}
+
+> {% client.test("Test5", () => client.assert(response.status === 200)); %}
+
+
+### Test6: Delete pet referenced by a pet care appointment (200)
+DELETE http://localhost:49188/api/users/pets/1
+Content-Type: application/json
+
+{
+  "email": "alice@example.com",
+  "password": "1234"
+}
+
+> {% client.test("Test6", () => client.assert(response.status === 200)); %}
