@@ -54,7 +54,7 @@ const shelterRepository = new ShelterRepository();
 const speciesRepository = new SpeciesRepository();
 const serviceRepository = new ServiceRepository();
 
-const userService = new UserService(userRepository, postalCodeRepository, petRepository);
+const userService = new UserService(userRepository, postalCodeRepository, petRepository, speciesRepository);
 const petBrowsingService = new PetBrowsingService(petRepository, shelterRepository, speciesRepository, serviceRepository, postalCodeRepository);
 
 const userController = new UserController(userService);

@@ -13,6 +13,13 @@ class PostalCodeRepository {
 
         return result.rows[0]?.province || null;
     }
+
+    async insertPostalCode(connection, postalCode, province) {
+        await connection.execute(
+            `INSERT INTO PostalCode (postalCode, province) VALUES (:postalCode, :province)`,
+            { postalCode, province }
+        );
+    }
 }
 
 module.exports = PostalCodeRepository;
